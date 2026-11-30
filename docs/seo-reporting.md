@@ -95,6 +95,14 @@ truncamiento permanecen iguales.
 | `SNAPSHOT_VALIDATION_FAILURE` | Fallo de construcción/validación/render; artifacts conservados | 1 |
 | `ARTIFACT_WRITE_FAILURE` | No se declara actualización completa | 1 |
 
+Los eventos `seo_metric_failure` indican el informe, el motivo y el número de
+filas. No registran consultas, URLs de fila ni cuerpos de error.
+
+Search Console puede devolver enlaces a secciones con fragmentos `#` en los
+informes page y query/page. Se conserva su identidad y cobertura por URL.
+El detector de canibalización omite las filas con fragmentos para que los
+enlaces a secciones no se interpreten como documentos competidores.
+
 No se emite `COVERAGE_UNRESOLVED` por ausencia advisory. Se usa
 `process.exitCode`, sin salida abrupta. Respuestas de métricas vacías siguen
 siendo no disponibles, nunca cero; se conserva la política parcial existente.

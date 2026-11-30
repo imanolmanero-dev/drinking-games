@@ -294,6 +294,29 @@ test('malformed metric envelopes and rows make Actions fail', async () => {
   }
 });
 
+test('the extractor retains Search Console anchors without treating them as competing pages', async () => {
+  const pathname = '/blog/juegos-para-beber-con-cartas';
+  const pages = [pathname, `${pathname}#bus-driver`, `${pathname}#presidente`];
+  const run = await runExtractor(request => {
+    if (request.dataState === 'all') return { metadata: {} };
+    const dimensions = request.dimensions?.join();
+    if (dimensions === 'page' || dimensions === 'query,page') {
+      return { rows: pages.map(page => {
+        const url = `https://bebergames.com${page}`;
+        return { ...metrics, keys: dimensions === 'page' ? [url] : ['juegos de cartas', url] };
+      }) };
+    }
+    return { rows: request.dimensions ? [] : [metrics] };
+  });
+  assert.equal(outcomeLog(run).finalWorkflowOutcome, 'REPORT_UPDATED');
+  const snapshot = JSON.parse(run.artifacts.get('seo-data.json'));
+  assert.deepEqual(snapshot.queryPagesFull.map(row => row.sourcePage).sort(),
+    pages.map(page => `https://bebergames.com${page}`).sort());
+  assert.deepEqual(snapshot.pageQueryCoverage.map(row => row.page).sort(), pages.sort());
+  assert.ok(snapshot.pageQueryCoverage.every(row => row.impressionsCoveragePct === 100));
+  assert.deepEqual(snapshot.cannibalization, []);
+});
+
 test('artifact write failure preserves error status and suppresses private details', async () => {
   const artifacts = new Map([['SEO_DATA.md', 'original'], ['seo-data.json', '{"schemaVersion":3}']]);
   artifacts.set = () => { throw new Error('PRIVATE_WRITE_FAILURE'); };

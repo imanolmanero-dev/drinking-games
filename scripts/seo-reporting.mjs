@@ -530,7 +530,7 @@ function compareAllRows(currentRows, previousRows, dimensions, currentReportStat
 function relativeUrl(url) {
   try {
     const parsed = new URL(url);
-    return `${parsed.pathname}${parsed.search}` || '/';
+    return `${parsed.pathname}${parsed.search}${parsed.hash}` || '/';
   } catch {
     return url;
   }
@@ -680,7 +680,8 @@ function findCannibalization(queryPages) {
   const byQuery = new Map();
 
   for (const row of queryPages) {
-    if (row.impressions <= 10) continue;
+    // Search Console may show anchor links alongside the same document.
+    if (row.impressions <= 10 || row.url.includes('#')) continue;
     const entries = byQuery.get(row.query) ?? [];
     entries.push({
       url: row.url,
@@ -776,27 +777,37 @@ function validObservedMetrics(row) {
 }
 
 // Error signaling only: partial report values and comparison semantics stay unchanged.
+export function metricReportFailure(run) {
+  if (!run.succeeded) return 'request_failed';
+  if (run.invalidResponse) return 'invalid_envelope';
+  if (run.dimensions.length === 0 && run.rows.length > 1) return 'multiple_total_rows';
+  if (run.key === EN_TOTAL_DEFINITION.key && run.rows.length > 0 && run.responseAggregationType !== 'byPage') {
+    return 'unexpected_aggregation';
+  }
+
+  const seen = new Set();
+  for (const row of run.rows) {
+    if (!validObservedMetrics(row)) return 'invalid_metrics';
+    if (run.dimensions.length === 0) continue;
+    if (!Array.isArray(row.keys) || row.keys.length !== run.dimensions.length
+      || !row.keys.every((value) => typeof value === 'string')) return 'invalid_dimensions';
+    const identity = rowKey(row);
+    if (seen.has(identity)) return 'duplicate_dimensions';
+    seen.add(identity);
+    if (['page', 'queryPage'].includes(run.key) && !validAbsoluteUrl(row.keys.at(-1))) return 'invalid_page_url';
+  }
+  return null;
+}
+
 export function hasMetricReportFailure(runs) {
-  return runs.some((run) => {
-    const seen = new Set();
-    return !run.succeeded || run.invalidResponse
-      || (run.dimensions.length === 0 && run.rows.length > 1)
-      || (run.key === EN_TOTAL_DEFINITION.key && run.rows.length > 0 && run.responseAggregationType !== 'byPage')
-      || run.rows.some((row) => {
-        if (!validObservedMetrics(row)) return true;
-        if (run.dimensions.length === 0) return false;
-        if (!Array.isArray(row.keys) || row.keys.length !== run.dimensions.length
-          || !row.keys.every((value) => typeof value === 'string')) return true;
-        const identity = rowKey(row);
-        if (seen.has(identity)) return true;
-        seen.add(identity);
-        return ['page', 'queryPage'].includes(run.key) && !validAbsoluteUrl(row.keys.at(-1));
-      });
-  });
+  return runs.some((run) => metricReportFailure(run) !== null);
 }
 
 function validAbsoluteUrl(value) {
-  try { const url = new URL(value); return url.href === value && !url.hash && !url.username && !url.password; }
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) && url.href === value && !url.username && !url.password;
+  }
   catch { return false; }
 }
 
@@ -924,7 +935,7 @@ function validateEnglishReport(snapshot) {
   assertSnapshot(Array.isArray(en.publishedPages) && new Set(en.publishedPages).size === en.publishedPages.length,
     'inventario EN inválido');
   assertSnapshot(en.publishedPages.every((page) => isEnglishPageUrl(page) && validAbsoluteUrl(page)
-    && !new URL(page).search), 'inventario publicado EN fuera del scope');
+    && !new URL(page).search && !page.includes('#')), 'inventario publicado EN fuera del scope');
   assertEnglishComparison(en.totals, 'english.totals');
   for (const period of EN_PERIODS) {
     const total = en.quality?.totals?.[period];

@@ -398,6 +398,7 @@ Si la respuesta es sí → actualiza este archivo.
 - Los dos juegos EN usan `components/games/english/GameSetup.tsx` para composición y Players nativo 2–12. No restaurar steppers ni el valor de 44 px. Los campos opcionales pertenecen al juego; conservar reducers, foco y artwork propios. Este contrato sustituye las excepciones históricas de setup del documento visual.
 
 ### Historical report guards
+- Search Console puede devolver enlaces a secciones con fragmentos en page y query/page. Conservarlos en las observaciones y omitirlos al detectar canibalización entre documentos. Los diagnósticos de fallo identifican el informe y el motivo sin registrar filas ni errores privados.
 - Generated SEO snapshots evolve through automated commits. Historical source guards must keep production sources pinned while explicitly checking the two report artifacts against a reviewed preflight commit. Never restore older reports or exclude their paths to satisfy a guard. Add negative mutation tests when updating this pin.
 
 ### Never Have I Ever EN
