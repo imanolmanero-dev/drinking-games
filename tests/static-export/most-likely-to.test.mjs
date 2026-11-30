@@ -16,5 +16,5 @@ test('Most Likely To exports an isolated playable page and exact fourth card',()
  for(const s of ['one small sip or pass','each tied participant','Never count sips per vote','60 curated English prompts'])assert.ok(doc.textContent.includes(s));
  const hub=parse(readFileSync('out/en/games.html','utf8'));assert.equal(hub.querySelectorAll('.en-catalog-card').length,4);
  assert.deepEqual(publishedRoutes('en-US','game').map(r=>r.id),['never-have-i-ever','kings-cup','truth-or-dare','most-likely-to']);
- assert.equal(hub.querySelectorAll(`a[href="${route}"]`).length,1);
+ assert.deepEqual(hub.querySelectorAll(`a[href="${route}"]`).map(link=>link.id),["en-games-pick-most-likely-to","en-catalog-most-likely-to"]);
 });

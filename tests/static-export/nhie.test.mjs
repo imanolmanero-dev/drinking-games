@@ -25,6 +25,8 @@ test("NHIE static route, schema, canonical, setup and discovery are coherent",()
  assert.equal(doc.querySelectorAll("select").length,1);
  for(const p of ["/en/games","/en/blog/drinking-games-for-2","/en/blog/drinking-games-without-cards"]){
  const incoming=parse(readFileSync("out"+p+".html","utf8"));
- assert.equal(incoming.querySelectorAll('a[href="'+route+'"]').length,1);
+ const links=incoming.querySelectorAll('a[href="'+route+'"]');
+ if(p==="/en/games") assert.deepEqual(links.map(link=>link.id),["en-games-pick-never-have-i-ever","en-catalog-never-have-i-ever"]);
+ else assert.equal(links.length,1);
  }
 });

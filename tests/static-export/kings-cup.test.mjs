@@ -60,7 +60,7 @@ test("exported rules match the playable deck and physical central-cup instructio
 
 test("home and registry-driven hub link both published English games", () => {
   const hub = parse(read("out/en/games.html"));
-  const links = hub.querySelectorAll('a[href^="/en/games/"]');
+  const links = hub.querySelectorAll('.en-catalog a[href^="/en/games/"]');
   assert.deepEqual(links.map((link) => link.getAttribute("href")), ["/en/games/never-have-i-ever", "/en/games/kings-cup", "/en/games/truth-or-dare", "/en/games/most-likely-to"]);
   assert.equal(hub.getElementById("en-catalog-kings-cup").textContent, "Play King's Cup");
   assert.doesNotMatch(hub.textContent, /no playable games/i);

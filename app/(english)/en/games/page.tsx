@@ -3,11 +3,22 @@ import EnglishLink from "@/components/layout/english/EnglishLink";
 import { publishedRoutes, type RouteId } from "@/lib/i18n/routes";
 import { englishPageMetadata } from "@/lib/i18n/metadata";
 import { CardArtwork, TruthOrDareArtwork } from "@/components/layout/english/EnglishArtwork";
-
-export const generateMetadata = englishPageMetadata("games-hub", "Online Drinking Games — The Games Hub", "Check the English game selection at BeberGames and plan a relaxed game night with friends. Alcohol is optional, and everyone can play at their own pace.");
-
 import NhieArtwork from "@/components/games/never-have-i-ever/NhieArtwork";
 import MostLikelyArtwork from "@/components/games/most-likely-to/MostLikelyArtwork";
+import styles from "./GamesHub.module.css";
+
+export const generateMetadata = englishPageMetadata(
+  "games-hub",
+  "Online Drinking Games — Play Free on One Phone",
+  "Play Truth or Dare, King's Cup, Never Have I Ever or Most Likely To free in your browser. Pick a game, share one phone and skip any prompt.",
+);
+
+const quickChoices = [
+  { id: "truth-or-dare", hint: "Questions or dares" },
+  { id: "kings-cup", hint: "Draw a card" },
+  { id: "never-have-i-ever", hint: "Respond together" },
+  { id: "most-likely-to", hint: "Point to a friend" },
+] as const satisfies readonly { id: RouteId; hint: string }[];
 
 const gameDetails: Partial<Record<RouteId, { description: string; setup: string }>> = {
   "most-likely-to": { description: "Count to three and point together through 20 playful prompts.", setup: "Group voting" },
@@ -19,7 +30,27 @@ const gameDetails: Partial<Record<RouteId, { description: string; setup: string 
 export default function EnglishGames() {
   const games = publishedRoutes("en-US", "game");
   return (
-    <EnglishPage routeId="games-hub" title="Online drinking games" intro="A place to find a game for your group, with room for non-alcoholic play and everyone's comfort level.">
+    <EnglishPage routeId="games-hub" title="Online drinking games" intro="Play free browser games together in the same room on one shared phone. No download needed. Alcohol is optional, and anyone can pass.">
+      <section className={styles.picker} aria-labelledby="en-games-pick-heading">
+        <h2 id="en-games-pick-heading">Pick a game</h2>
+        <ul className={styles.choices} role="list">
+          {quickChoices.map(({ id, hint }) => {
+            const game = games.find((entry) => entry.id === id);
+            if (!game) return null;
+            return (
+              <li key={id}>
+                <EnglishLink routeId={id} id={`en-games-pick-${id}`} className={`en-button ${styles.choice}`}>
+                  <span className={styles.label}>
+                    <strong>{game.label}</strong>
+                    <span>{hint}</span>
+                  </span>
+                  <span className={styles.arrow} aria-hidden="true">→</span>
+                </EnglishLink>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       <h2>Games in English</h2>
       {games.length > 0 ? (
         <ul className="en-catalog">{games.map((game) => <li key={game.id}>

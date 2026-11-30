@@ -1,4 +1,5 @@
 import { projectCriticalGames, restoreBombaCard } from "../helpers/critical-games-export.mjs";
+import { restoreEnGamesHub } from "../helpers/en-games-hub-export.mjs";
 import { restoreAlcoholCloseoutCopy } from "../helpers/alcohol-closeout.mjs";
 import { projectRouletteExport } from "../helpers/roulette-export.mjs";
 import { applyGuideChanges } from "../helpers/affected-guides.mjs";
@@ -17,6 +18,7 @@ test("85 existing pages preserve metadata, content, links and schema after exact
     if (root === "out") restoreBombaCard(d, pathname);
     if (root === "out") restoreAlcoholCloseoutCopy(d, pathname);
     if (root === "out" && pathname === "/en/games") {
+      restoreEnGamesHub(d);
       const added = d.querySelectorAll('.en-catalog-card').filter(card => card.querySelector('a[href="/en/games/most-likely-to"]'));
       assert.equal(added.length, 1);
       assert.equal(added[0].querySelector('h3').textContent, "Most Likely To");

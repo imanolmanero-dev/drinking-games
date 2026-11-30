@@ -1,4 +1,5 @@
 import { assertHalloweenCompatible, withoutHalloween } from "./helpers/halloween-baseline.mjs";
+import { beforeHubTitle } from "./helpers/en-games-hub-export.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -65,7 +66,7 @@ test("two-person guide publishes the existing concept as an unpaired guide only"
   assert.deepEqual(fixture.filter((route) => !["/en/games/most-likely-to", "/en/guides", "/en/blog/how-to-choose-a-drinking-game", "/en/games/never-have-i-ever", "/en/blog/drinking-games-without-cards", "/en/halloween-drinking-games", entry.routes["en-US"].pathname, "/en/games/truth-or-dare"].includes(route.pathname)).map((route) => {
     if (route.pathname === "/en") return { ...route, h1: "Good company. Your pace." };
     if (route.pathname === "/en/games/kings-cup") return { ...route, title: previous.find(({ pathname }) => pathname === route.pathname).title };
-    return route;
+    return beforeHubTitle(route);
   }), previous);
 });
 

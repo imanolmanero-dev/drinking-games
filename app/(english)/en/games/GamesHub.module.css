@@ -1,0 +1,56 @@
+.picker h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.picker .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choices li {
+  margin: 0;
+  padding: 0;
+}
+
+.picker .choices .choice {
+  display: flex;
+  justify-content: space-between;
+  min-height: 64px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.picker .choices .choice:hover {
+  background: var(--surface-hover);
+}
+
+.label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.label strong {
+  color: var(--foreground);
+  font-size: 0.9375rem;
+}
+
+.label span {
+  color: var(--en-copy);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.arrow {
+  flex: none;
+  color: var(--en-link);
+  font-size: 1.125rem;
+}
