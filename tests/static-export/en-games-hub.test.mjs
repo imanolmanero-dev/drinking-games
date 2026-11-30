@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { readEnglishRouteContract, readRouteContract } from "../../scripts/audit-static-export.mjs";
 import { restoreEnGamesHub } from "../helpers/en-games-hub-export.mjs";
+import { discoveryGuide, restoreMostLikelyDiscovery } from "../helpers/most-likely-discovery-export.mjs";
 
 const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
 const hub = "/en/games";
@@ -58,18 +59,27 @@ function publicMarkup(document) {
   if (/\bEnglishDesign-module__[\w-]+__root\b/.test(classes)) {
     body.setAttribute("class", classes.replace(/\bEnglishDesign-module__[\w-]+__root\b/, "EnglishDesign-module__root"));
   }
+  for (const element of document.querySelectorAll('.en-copy [class*="GamesHub-module__"]')) {
+    const value = element.getAttribute("class");
+    element.setAttribute("class", value.replace(/\bGamesHub-module__[\w-]+__(picker|choices|choice|label|arrow)\b/g, "GamesHub-module__$1"));
+  }
   return document.toString();
 }
 
-const baseline = process.env.PHASE7_BASELINE_EXPORT;
-test("all 87 public exports preserve markup after projecting the exact hub changes", { skip: !baseline }, () => {
-  const spanish = readRouteContract();
-  const english = readEnglishRouteContract();
-  assert.equal(spanish.length, 71);
-  assert.equal(english.length, 16);
-  for (const { pathname } of [...spanish, ...english]) {
-    const current = documentFor("out", pathname);
-    if (pathname === hub) restoreEnGamesHub(current);
-    assert.equal(publicMarkup(current), publicMarkup(documentFor(baseline, pathname)), pathname);
-  }
-});
+for (const [phase, baseline, restoreHub] of [
+  ["7", process.env.PHASE7_BASELINE_EXPORT, true],
+  ["7B", process.env.PHASE7B_BASELINE_EXPORT, false],
+]) {
+  test(`all 87 public exports preserve markup against the Phase ${phase} baseline`, { skip: !baseline }, () => {
+    const spanish = readRouteContract();
+    const english = readEnglishRouteContract();
+    assert.equal(spanish.length, 71);
+    assert.equal(english.length, 16);
+    for (const { pathname } of [...spanish, ...english]) {
+      const current = documentFor("out", pathname);
+      if (pathname === hub && restoreHub) restoreEnGamesHub(current);
+      if (pathname === discoveryGuide) restoreMostLikelyDiscovery(current);
+      assert.equal(publicMarkup(current), publicMarkup(documentFor(baseline, pathname)), pathname);
+    }
+  });
+}

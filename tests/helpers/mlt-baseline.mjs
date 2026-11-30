@@ -10,6 +10,10 @@ const phase7Hashes = new Map([
 ]);
 export function withoutMostLikely(file, source) {
   let value = source.replace(/\r\n/g, "\n");
+  if (file === "app/(english)/en/blog/how-to-choose-a-drinking-game/page.tsx" &&
+    createHash("sha256").update(value).digest("hex") === "b4513b947c207e365ac58b43ee7b8a90576b1c386970cf2fd0f2c2973ffe4a7e") {
+    value = execFileSync("git", ["show", `e99e737c4346d988a13d9269e0cd4baede512e53:${file}`], { encoding: "utf8" });
+  }
   if (phase7Hashes.has(file) && createHash("sha256").update(value).digest("hex") === phase7Hashes.get(file)) {
     value = execFileSync("git", ["show", `04a401aee7b2618dbe74b5577dbb0c67b0e6e470:${file}`], { encoding: "utf8" });
   }

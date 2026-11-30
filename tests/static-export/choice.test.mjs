@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { restoreMostLikelyDiscovery } from "../helpers/most-likely-discovery-export.mjs";
 const require = createRequire(import.meta.url);
 const { parse } = require("next/dist/compiled/node-html-parser");
 const route = "/en/blog/how-to-choose-a-drinking-game";
@@ -23,4 +24,12 @@ test("decision guide exports exact metadata, editorial schema and contextual lin
   for (const path of ["/en", "/en/games"]) assert.equal(read(path).querySelectorAll(`a[href="${route}"]`).length, 1);
   assert.equal(existsSync("out/en/guides.html"), true);
   assert.equal(existsSync("out/en/games/higher-or-lower.html"), false);
+  assert.ok(read("/en/games/most-likely-to").getElementById("mlt-start"));
+  restoreMostLikelyDiscovery(doc);
+});
+
+test("the guide projection rejects changes to the added link or its placement", () => {
+  const document = read(route);
+  document.getElementById("choice-most-likely-to").setAttribute("href", "/en/games/truth-or-dare");
+  assert.throws(() => restoreMostLikelyDiscovery(document), { code: "ERR_ASSERTION" });
 });
