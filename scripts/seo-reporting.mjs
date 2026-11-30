@@ -776,23 +776,30 @@ function validObservedMetrics(row) {
 }
 
 // Error signaling only: partial report values and comparison semantics stay unchanged.
+export function metricReportFailure(run) {
+  if (!run.succeeded) return 'request_failed';
+  if (run.invalidResponse) return 'invalid_envelope';
+  if (run.dimensions.length === 0 && run.rows.length > 1) return 'multiple_total_rows';
+  if (run.key === EN_TOTAL_DEFINITION.key && run.rows.length > 0 && run.responseAggregationType !== 'byPage') {
+    return 'unexpected_aggregation';
+  }
+
+  const seen = new Set();
+  for (const row of run.rows) {
+    if (!validObservedMetrics(row)) return 'invalid_metrics';
+    if (run.dimensions.length === 0) continue;
+    if (!Array.isArray(row.keys) || row.keys.length !== run.dimensions.length
+      || !row.keys.every((value) => typeof value === 'string')) return 'invalid_dimensions';
+    const identity = rowKey(row);
+    if (seen.has(identity)) return 'duplicate_dimensions';
+    seen.add(identity);
+    if (['page', 'queryPage'].includes(run.key) && !validAbsoluteUrl(row.keys.at(-1))) return 'invalid_page_url';
+  }
+  return null;
+}
+
 export function hasMetricReportFailure(runs) {
-  return runs.some((run) => {
-    const seen = new Set();
-    return !run.succeeded || run.invalidResponse
-      || (run.dimensions.length === 0 && run.rows.length > 1)
-      || (run.key === EN_TOTAL_DEFINITION.key && run.rows.length > 0 && run.responseAggregationType !== 'byPage')
-      || run.rows.some((row) => {
-        if (!validObservedMetrics(row)) return true;
-        if (run.dimensions.length === 0) return false;
-        if (!Array.isArray(row.keys) || row.keys.length !== run.dimensions.length
-          || !row.keys.every((value) => typeof value === 'string')) return true;
-        const identity = rowKey(row);
-        if (seen.has(identity)) return true;
-        seen.add(identity);
-        return ['page', 'queryPage'].includes(run.key) && !validAbsoluteUrl(row.keys.at(-1));
-      });
-  });
+  return runs.some((run) => metricReportFailure(run) !== null);
 }
 
 function validAbsoluteUrl(value) {

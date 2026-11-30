@@ -10,6 +10,7 @@ import {
   buildSeoSnapshot,
   discoverDateCoverage,
   hasMetricReportFailure,
+  metricReportFailure,
   renderSeoMarkdown,
   safeApiFailure,
   validateSeoSnapshot,
@@ -166,6 +167,13 @@ async function fetchSeoData() {
     }));
 
     const metricFailure = hasMetricReportFailure(reportRuns);
+    if (metricFailure) {
+      for (const report of reportRuns) {
+        const reason = metricReportFailure(report);
+        if (reason) console.log(JSON.stringify({ event: 'seo_metric_failure', report: report.name,
+          reason, rowCount: report.rows.length, warning: report.warning }));
+      }
+    }
     const reports = {
       current: Object.fromEntries(reportRuns
         .filter((report) => report.period === 'current')
