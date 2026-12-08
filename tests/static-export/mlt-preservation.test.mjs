@@ -1,7 +1,7 @@
 import { projectCriticalGames, restoreBombaCard } from "../helpers/critical-games-export.mjs";
 import { restoreEnGamesHub } from "../helpers/en-games-hub-export.mjs";
 import { discoveryGuide, restoreMostLikelyDiscovery } from "../helpers/most-likely-discovery-export.mjs";
-import { restoreAlcoholCloseoutCopy } from "../helpers/alcohol-closeout.mjs";
+import { restoreAlcoholCloseoutCopy, restoreHistoricalSocialDescription } from "../helpers/alcohol-closeout.mjs";
 import { projectRouletteExport } from "../helpers/roulette-export.mjs";
 import { applyGuideChanges } from "../helpers/affected-guides.mjs";
 import assert from 'node:assert/strict';
@@ -23,6 +23,7 @@ test('all 86 preflight pages preserve metadata, text, headings, links and JSON-L
    restoreEnGamesHub(d);
    const added=d.querySelectorAll('.en-catalog-card').filter(c=>c.querySelector('#en-catalog-most-likely-to'));assert.equal(added.length,1);added[0].parentNode.remove();
   }
+  if (root === "out") restoreHistoricalSocialDescription(d);
   const metadata=d.querySelectorAll('title,meta,link[rel="canonical"],link[hreflang]').map(n=>n.outerHTML);
   const headings=d.querySelectorAll('h1,h2,h3,h4').map(n=>n.textContent);
   const links=d.querySelectorAll('a').map(n=>[n.getAttribute('href'),n.textContent]);

@@ -8,6 +8,7 @@ import ts from "typescript";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import { rootFile, loadingReplacements } from "./helpers/adsense-loading.mjs";
+import { previousSocialDescription, spanishSocialDescription } from "./helpers/alcohol-closeout.mjs";
 import { es02Replacements } from "./helpers/es02-baseline.mjs";
 import { es03Replacements, mergeEditorialReplacements } from "./helpers/es03-baseline.mjs";
 
@@ -71,10 +72,11 @@ function assertRootLoadingSource(source, base) {
     assert.equal(expected.split(before).length - 1, 1);
     expected = expected.replace(before,after);
   }
-  assert.equal(source.replace(/\r\n/g,"\n"), expected);
+  assert.equal(expected.split(previousSocialDescription).length - 1, 2);
+  assert.equal(source.replace(/\r\n/g,"\n"), expected.replaceAll(previousSocialDescription, spanishSocialDescription));
 }
 
-test("Spanish root changes only the reviewed loading contract; other source matches the exact editorial baseline", () => {
+test("Spanish root changes only the reviewed loader and social descriptions; other source matches the exact editorial baseline", () => {
   const base = "b6c0f36bc3ee9f1604c9093fb5fbf70a8b303f9d";
   assertRootLoadingSource(readFileSync(rootFile, "utf8"), base);
   assertReviewedSource(base, ["app", "components", "lib", "content", "public", "scripts"], [`:(exclude,literal)${rootFile}`]);

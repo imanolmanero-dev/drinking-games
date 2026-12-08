@@ -69,13 +69,13 @@ const metadata: Metadata = {
     siteName: "BeberGames",
     title: "BeberGames — Juegos para beber con amigos",
     description:
-      "La mejor colección de juegos para beber en grupo. ¡Elige un juego y a beber! 🍻",
+      "La mejor colección de juegos para beber en grupo. Elige un juego y juega con o sin alcohol.",
   },
   twitter: {
     card: "summary_large_image",
     title: "BeberGames — Juegos para beber con amigos",
     description:
-      "La mejor colección de juegos para beber en grupo. ¡Elige un juego y a beber! 🍻",
+      "La mejor colección de juegos para beber en grupo. Elige un juego y juega con o sin alcohol.",
   },
   robots: {
     index: true,

@@ -1,3 +1,4 @@
+import { restoreHistoricalSocialDescription } from "../helpers/alcohol-closeout.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -77,6 +78,7 @@ for (const [phase, baseline, restoreHub] of [
     assert.equal(english.length, 16);
     for (const { pathname } of [...spanish, ...english]) {
       const current = documentFor("out", pathname);
+      restoreHistoricalSocialDescription(current);
       if (pathname === hub && restoreHub) restoreEnGamesHub(current);
       if (pathname === discoveryGuide) restoreMostLikelyDiscovery(current);
       assert.equal(publicMarkup(current), publicMarkup(documentFor(baseline, pathname)), pathname);

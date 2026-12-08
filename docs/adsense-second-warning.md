@@ -2,6 +2,16 @@
 
 Incident date 24 November 2026. Production HTML inspected 25 November against the published 1cd2964 export. Counts refer to URLs, not traffic or income. Only the owner’s three Policy Center entries establish an active restriction. Editorial priorities below are our assessment.
 
+## Restricciones del 6 de diciembre de 2026
+
+El propietario comunicó el 8 de diciembre dos restricciones por preferencia del anunciante, ambas por «Venta o uso indebido de alcohol». Google registró el 6 de diciembre 172 solicitudes afectadas a nivel de sitio y 2 para `/blog`. El panel mostraba un 2 % de publicación restringida, un 0 % de publicación inhabilitada y cero infracciones formales de políticas.
+
+La comparación con el cierre del 28 de noviembre y con el HTML de producción en `5865d10` confirmó que el índice servía los extractos corregidos. El cambio aprobado sustituye «La mejor colección de juegos para beber en grupo. ¡Elige un juego y a beber! 🍻» por «La mejor colección de juegos para beber en grupo. Elige un juego y juega con o sin alcohol.» en las descripciones compartidas de Open Graph y Twitter del root español. La invitación se alinea así con el carácter opcional del consumo. La causa de ambas restricciones sigue sin confirmarse.
+
+El propietario indicó que el experimento Alcohol + Gambling está activo desde el 30 de noviembre. Su relación con las restricciones sigue sin demostrarse y la aplicación permanente de su configuración requiere confirmación del propietario. La propuesta documentada para anuncios ancla es mantenerlos desactivados como configuración deseada y confirmar el estado del experimento antes de aplicar cambios. La aplicación de esa propuesta también requiere confirmación del propietario. Esta entrega se limita al texto de los metadatos sociales.
+
+Resolver primero la entrada de `/blog` en el Centro de Políticas y solicitar después la revisión a nivel de sitio.
+
 ## Alcohol remediation closeout · 28 November 2026
 
 All identified P0 alcohol-misuse findings have been addressed. The independent audit reported zero remaining P0 alcohol-misuse findings. The closeout aligns visible copy on `/juegos/categorias/cartas`, `/juegos/categorias/dados` and `/juegos/la-ruleta/reglas` with the current games. The owner scoped this release to visible copy and preserved all SEO metadata, including the legacy meta description on the roulette rules page.

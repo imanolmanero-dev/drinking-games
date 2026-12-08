@@ -1,7 +1,7 @@
 import { projectCriticalGames, restoreBombaCard } from "../helpers/critical-games-export.mjs";
 import { restoreEnGamesHub } from "../helpers/en-games-hub-export.mjs";
 import { discoveryGuide, restoreMostLikelyDiscovery } from "../helpers/most-likely-discovery-export.mjs";
-import { restoreAlcoholCloseoutCopy } from "../helpers/alcohol-closeout.mjs";
+import { restoreAlcoholCloseoutCopy, restoreHistoricalSocialDescription } from "../helpers/alcohol-closeout.mjs";
 import { projectRouletteExport } from "../helpers/roulette-export.mjs";
 import { applyGuideChanges } from "../helpers/affected-guides.mjs";
 import assert from "node:assert/strict";
@@ -61,6 +61,7 @@ test("85 existing pages preserve metadata, content, links and schema after exact
       assert.equal(links[2].getAttribute("href"), "/en/guides");
       links[2].remove();
     }
+    if (root === "out") restoreHistoricalSocialDescription(d);
     const metadata = d.querySelectorAll('title,meta,link[rel="canonical"],link[hreflang]').map(n => n.outerHTML);
     const schema = d.querySelectorAll('script[type="application/ld+json"]').map(n => JSON.parse(n.textContent));
     const header = d.querySelector('.en-nav')?.outerHTML;

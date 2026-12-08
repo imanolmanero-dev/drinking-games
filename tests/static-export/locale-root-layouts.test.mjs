@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import test from "node:test";
 import { auditStaticExport } from "../../scripts/audit-static-export.mjs";
+import { spanishSocialDescription } from "../helpers/alcohol-closeout.mjs";
 
 const require = createRequire(import.meta.url);
 const { parse } = require("next/dist/compiled/node-html-parser");
@@ -49,6 +50,12 @@ test("los 73 documentos conservan un solo html/body, CSS, fuentes, AdSense y man
 test("la metadata social global mantiene su herencia española sin URLs localhost", () => {
   for (const { document, pathname } of documents) {
     const usesRootOpenGraph = document.querySelector('meta[property="og:title"]')?.getAttribute("content") === "BeberGames — Juegos para beber con amigos";
+    if (usesRootOpenGraph) {
+      assert.equal(document.querySelector('meta[property="og:description"]')?.getAttribute("content"), spanishSocialDescription, pathname);
+    }
+    if (document.querySelector('meta[name="twitter:title"]')?.getAttribute("content") === "BeberGames — Juegos para beber con amigos") {
+      assert.equal(document.querySelector('meta[name="twitter:description"]')?.getAttribute("content"), spanishSocialDescription, pathname);
+    }
     for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
       const images = document.querySelectorAll(selector);
       assert.equal(images.length, usesRootOpenGraph || pathname === "/juegos-para-halloween" ? 1 : 0, `${pathname}: ${selector}`);

@@ -1,5 +1,17 @@
 import assert from "node:assert/strict";
 
+export const previousSocialDescription = "La mejor colección de juegos para beber en grupo. ¡Elige un juego y a beber! 🍻";
+export const spanishSocialDescription = "La mejor colección de juegos para beber en grupo. Elige un juego y juega con o sin alcohol.";
+
+export function restoreHistoricalSocialDescription(doc) {
+  if (doc.querySelector("html")?.getAttribute("lang") !== "es") return;
+  for (const meta of doc.querySelectorAll('head meta[property="og:description"], head meta[name="twitter:description"]')) {
+    if (meta.getAttribute("content") === spanishSocialDescription) {
+      meta.setAttribute("content", previousSocialDescription);
+    }
+  }
+}
+
 const copyChanges = {
   "/juegos/categorias/cartas": [
     [
