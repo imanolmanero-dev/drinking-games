@@ -9,7 +9,6 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const { parse } = require("next/dist/compiled/node-html-parser");
 const EnglishPage = require("../components/layout/english/EnglishPage.tsx").default;
 const TruthOrDareGame = require("../components/games/truth-or-dare/TruthOrDareGame.tsx").default;
-const { TruthOrDareArtwork } = require("../components/layout/english/EnglishArtwork.tsx");
 const { publishedRoutes } = require("../lib/i18n/routes.ts");
 
 test("game-detail width is opt-in and preserves every existing page default and its content", () => {
@@ -24,18 +23,16 @@ test("game-detail width is opt-in and preserves every existing page default and 
   }
 });
 
-test("setup reuses the exact decorative artwork and retains native configuration and primary action", () => {
+test("Truth or Dare setup uses the approved decorative cover and labelled native controls", () => {
   const doc = parse(renderToStaticMarkup(createElement(TruthOrDareGame)));
-  const artwork = doc.querySelector(".en-setup-art .en-tod-art");
-  assert.equal(artwork.toString(), renderToStaticMarkup(createElement(TruthOrDareArtwork)));
-  assert.equal(artwork.getAttribute("aria-hidden"), "true");
-  assert.equal(artwork.querySelectorAll("button, a, input, select, [tabindex], img, script").length, 0);
+  const artwork = doc.querySelector(".en-tod-cover img");
+  assert.equal(artwork.getAttribute("src"), "/en/art/truth-or-dare.svg");
+  assert.equal(artwork.getAttribute("alt"), "");
   assert.equal(doc.querySelectorAll("h2").length, 1);
-  assert.equal(doc.querySelector('label[for="tod-player-count"]').textContent, "Players");
-  const setup = doc.querySelector(".en-setup-panel");
-  assert.equal(setup.querySelector("#tod-player-count").tagName, "SELECT");
-  assert.equal(setup.querySelectorAll("#tod-player-count option").length, 11);
-  assert.equal(setup.querySelectorAll(".en-tod-stepper button").length, 0);
-  assert.ok(setup.querySelector("#tod-start.en-button-primary.en-button-wide"));
-  assert.match(setup.querySelector(".en-setup-note").textContent, /pass without a penalty.*end the game whenever you want.*Alcohol is optional/);
+  const setup = doc.querySelector(".en-tod-setup");
+  assert.equal(setup.querySelector("#tod-player-count").tagName, "OUTPUT");
+  assert.equal(setup.querySelectorAll(".en-player-stepper button").length, 2);
+  assert.equal(setup.querySelectorAll('input[type="radio"]').length, 3);
+  assert.ok(setup.querySelector("#tod-start.en-tod-primary.en-tod-start"));
+  assert.match(setup.textContent, /Anyone can pass or end the game. Alcohol is optional/);
 });

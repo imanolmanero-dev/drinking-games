@@ -17,7 +17,7 @@ async function run(page) {
         const errors = [];
         p.on("pageerror", error => errors.push(error.message));
         await p.goto(`${origin}/en/games/kings-cup`);
-        await p.locator("#kc-player-count").selectOption("3");
+        await p.locator("#kc-minus").click();
         await p.evaluate(() => {
           window.kcFocusChecks = [];
           const focus = HTMLElement.prototype.focus;
@@ -129,9 +129,9 @@ async function run(page) {
         await tabTo("kc-change-players");
         await p.keyboard.press("Enter");
         await state("Change players (Enter)", "Set up your game");
-        await tabTo("kc-player-count");
-        check(await p.locator("#kc-player-count").inputValue() === "3", "Setup selection retained");
-        await p.locator("#kc-player-count").selectOption("2");
+        await tabTo("kc-minus");
+        check(await p.locator("#kc-player-count").textContent() === "3", "Setup selection retained");
+        await p.keyboard.press("Enter");
         await p.locator("#kc-start").tap();
         await state("Start with 2 players (touch)", "Player 1's turn", 0);
         for (let i = 1; i <= 2; i++) {

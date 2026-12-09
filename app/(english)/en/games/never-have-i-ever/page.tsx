@@ -14,12 +14,11 @@ const faqs = [
 export const generateMetadata = englishPageMetadata("never-have-i-ever", "Never Have I Ever — Play Online", description);
 
 export default function NeverHaveIEverPage() {
-  return <EnglishPage routeId="never-have-i-ever" variant="game-detail" title="Never Have I Ever Online"
+  return <EnglishPage routeId="never-have-i-ever" playable={<NeverHaveIEverGame />} variant="game-detail" title="Never Have I Ever Online"
     intro="Share everyday surprises and playful party moments with 2–12 people. Choose Classic or Party for 20 original statements on one screen. No accounts, names or recorded answers.">
     <GameJsonLd name="Never Have I Ever Online" description={description} url={url} locale="en-US" />
     <BreadcrumbJsonLd items={[{ name: "Home", url: "https://bebergames.com/en" }, { name: "Games", url: "https://bebergames.com/en/games" }, { name: "Never Have I Ever", url }]} />
     <FAQJsonLd faqs={faqs} />
-    <NeverHaveIEverGame />
     <h2 id="how-to-play">How to play together</h2>
     <p>Never Have I Ever is a group conversation game about things you may have done. Agree on boundaries and choose someone to operate the screen. Anyone may read the supplied statements aloud: reading one is not a claim about the reader.</p>
     <ol>

@@ -9,6 +9,7 @@ const { NHIE_PROMPTS: pool } = require("../lib/data/never-have-i-ever-prompts.ts
 const { startNhie, nhieReducer: reduce } = require("../lib/games/never-have-i-ever.ts");
 const { createElement } = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
+const { parse } = require("next/dist/compiled/node-html-parser");
 const Game = require("../components/games/never-have-i-ever/NeverHaveIEverGame.tsx").default;
 test("NHIE inventory is original-shaped, bounded and unique across categories", () => {
  assert.equal(pool.length,120);
@@ -46,8 +47,10 @@ test("early end, final skip, defensive pools and invalid category",()=>{
 });
 test("setup has exactly two categories and static group guidance, without identities",()=>{
  const html=renderToStaticMarkup(createElement(Game));
- assert.match(html,/2–12 players/);assert.match(html,/value="classic" selected/);
- assert.match(html,/value="party"/);assert.doesNotMatch(html,/value="both"|value="spicy"|player-count|I HAVE/);
+ assert.match(html,/2–12 players/);
+ const choices = parse(html).querySelectorAll('#nhie-category input[type="radio"]');
+ assert.deepEqual(choices.map(choice => [choice.getAttribute("value"), choice.hasAttribute("checked")]), [["classic", true], ["party", false]]);
+ assert.doesNotMatch(html,/player-count|I HAVE/);
  assert.match(html,/Pass without explaining why/);
  const source=readFileSync("components/games/never-have-i-ever/NeverHaveIEverGame.tsx","utf8");
  assert.doesNotMatch(source,/localStorage|sessionStorage|fetch\(|AppContext|Analytics|PlayerCountField/);

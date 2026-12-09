@@ -1,0 +1,12 @@
+{
+    "app/(english)/layout.tsx":  "8e52bcfb04efde14047e9bb5745945f591cf18974ca778a633ceacb647512e90",
+    "app/(english)/en/page.tsx":  "9e95508556e17232adb8da1d954c388a6082812f763008a7a089913163526b94",
+    "app/(english)/en/games/page.tsx":  "e3448640ce645a58e9d8df7a6e4831894871ee27774483f0bfc7a52b055e4938",
+    "app/(english)/en/games/truth-or-dare/page.tsx":  "5f6866970a432dc87f75b983648220120ec204ad24fdc65d070dc1577abfce24",
+    "components/games/truth-or-dare/TruthOrDareGame.tsx":  "cf9e5e915c592deefd9e00a116f6e8d6ea1e7cc5a3796380bd4d05d1cd088ae1",
+    "components/layout/english/EnglishArtwork.tsx":  "81a0b4957f6552c1f7017a0779254b90ef5b58085427a4af55cb2a4e8e11cb58",
+    "components/layout/english/EnglishNav.tsx":  "823191750a33a5f42260a21ce36ec048225a027d5ef9f9741876d39e0ecd8309",
+    "components/layout/english/EnglishPage.tsx":  "03d445fb98e0c9a3299004d93ac443aa54e64eb234745c07fb74921fb59e5389",
+    "components/layout/english/LanguageSwitcher.tsx":  "54cfdf8d628597a1b2cf81e368882cbd8a0c4236eff486ae730ac1e2de5ba839",
+    "components/layout/english/EnglishDesign.module.css":  "1863bc78f9783092c7b207c9ed47c3c3c373397952d07e7c33890d109b62363d"
+}

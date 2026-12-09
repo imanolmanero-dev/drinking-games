@@ -181,6 +181,14 @@ lib/
 
 ### Contrato visual compartido de juegos EN
 
+- Phase 8D.2 aplica V6.1 a la presentación de Truth or Dare EN. Solo este juego usa un stepper de 2–12 (valor inicial 4), radios Classic/Party/Both y las caras SVG aprobadas. El motor y los inventarios siguen en sus módulos existentes. Tras revelar, enfocar el prompt. En las demás transiciones, enfocar el encabezado si ya se inició una sesión y ajustar el scroll solo si queda fuera del viewport.
+- `EnglishFrame` recibe un ID publicado para colocar el enlace de idioma en More, con el destino equivalente o el fallback ya definido por el registro. Home y hub empiezan con Truth or Dare. Las guías del hub aparecen directamente debajo del catálogo.
+- El directorio local `build/` contiene laboratorios y copias archivadas de la aplicación para comparativas. Excluirlo del TypeScript de producción evita validar archivos antiguos contra los módulos actuales.
+
+- Phase 8D.1 aplica Dark Color Pop V6.1 a la cabecera y el pie EN, `/en` y `/en/games`. Los tokens de descubrimiento viven en `EnglishDesign.module.css` bajo `.root`. No aplicar el nuevo fondo a los juegos, guías ni páginas legales. Sus interiores mantienen el contrato visual anterior.
+- `EnglishCatalog` comparte las portadas SVG locales de `public/en/art/` y filtra con el registro EN publicado. Cada ficha es un solo enlace. Home destaca cuatro accesos y el CTA al hub. El hub empieza con Truth or Dare. La navegación More y las guías del hub usan `details` nativo.
+- Para comparar con exports de fases históricas, proyectar únicamente los fragmentos validados por hash. Para la revisión actual, comparar las 87 URLs con un export previo a Phase 8D.1 y medir la primera pantalla a 320, 390, 768 y 1440 px.
+
 - Landings Halloween 2026: `/juegos-para-halloween` y `/en/halloween-drinking-games` son Server Components con contenido en `lib/data/halloween.ts`. Inventario: 71 ES + 11 EN = 82 URLs; séptima pareja hreflang `es`/`en-US`, sin `x-default`. El contrato ES histórico permanece intacto; nuevas rutas ES en `tests/fixtures/es-additional-routes.json`.
 - Las variantes Halloween se juegan en la mesa: no prometer packs temáticos ni personalización de ruleta inexistentes. EN solo enlaza sus juegos publicados. Los enlaces estacionales de ambas homes son discretos y retirables; no modificar su metadata/H1. La fecha editorial del sitemap es fija.
 
@@ -188,6 +196,8 @@ lib/
 - Artwork, acentos y mecánicas mantienen la identidad de cada juego; setup, jerarquía de acciones y responsive siguen los patrones compartidos.
 - Reutilizar los patrones existentes antes de introducir nuevos shells o componentes. Documentar las excepciones justificadas en el documento de fase.
 - Comparar los juegos EN nuevos o modificados con las referencias aprobadas a 320, 390, 768 y 1440 px antes de publicar.
+- Phase 8D.3 extiende Dark Color Pop a King's Cup, Never Have I Ever y Most Likely To solo en EN. Conserva los motores, los inventarios y la mecánica de mesa. La introducción pasa debajo del juego; las reglas y FAQ mantienen el HTML editorial. Never Have I Ever conserva Classic y Party con radios nativos; King's Cup mantiene el selector 2–12. La validación y las excepciones están en `build/phase8d3-review/REVIEW.md`.
+- Phase 8D.4 sustituye el selector de King's Cup por `PlayerStepper`, compartido con Truth or Dare, con límites 2–12 y valor inicial 4. Never Have I Ever separa visualmente la frase inicial sin cambiar el texto completo. La cuenta 1–2–3 de Most Likely To solo ilustra la instrucción verbal. Las páginas de lectura EN comparten la paleta y conservan contenido y markup editorial. El informe de 8E está en `build/phase8-final-review/REVIEW.md`.
 
 ### Reglas de código:
 
@@ -396,7 +406,7 @@ Si la respuesta es sí → actualiza este archivo.
 
 ### Shared EN setup
 - Al consolidar setup, conservar la regla de gameplay de Truth or Dare para todos los estados fuera de setup: máximo 752 px, centrado y fondo sólido. Verificar elección, Truth, Dare y final además del formulario.
-- Los dos juegos EN usan `components/games/english/GameSetup.tsx` para composición y Players nativo 2–12. No restaurar steppers ni el valor de 44 px. Los campos opcionales pertenecen al juego; conservar reducers, foco y artwork propios. Este contrato sustituye las excepciones históricas de setup del documento visual.
+- King's Cup, Never Have I Ever y Most Likely To usan `GameSetup` para composición. King's Cup y Truth or Dare comparten `PlayerStepper` con botones de 48 px. Los campos pertenecen al juego. Conservar reducers, foco y artwork propios.
 
 ### Historical report guards
 - Search Console puede devolver enlaces a secciones con fragmentos en page y query/page. Conservarlos en las observaciones y omitirlos al detectar canibalización entre documentos. Los diagnósticos de fallo identifican el informe y el motivo sin registrar filas ni errores privados.

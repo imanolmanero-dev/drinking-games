@@ -1,0 +1,7 @@
+{
+    "app/(english)/en/page.tsx":  "c3c7f393a4ffe9c867bc68b264a2839a56ccb3fe14092499dba013f403dd69d8",
+    "app/(english)/en/games/page.tsx":  "03eab165b4c4649c8fd2474307b0d10363fa4215e461ddb219270386a19bffc5",
+    "components/layout/english/EnglishNav.tsx":  "cb16df93331cc8b22d5f76f1f4618d81b819e9767491b1757e40eac4650d9938",
+    "components/layout/english/EnglishFooter.tsx":  "f63f1352b17ecdb5375e0a16572db897b67321510fec6c848f6999c2fa453bb1",
+    "components/layout/english/EnglishDesign.module.css":  "47dbc6c0bc1d9fb94082e226e7879acc7824dd6a3e5ed1d4b69d07151c348cd2"
+}

@@ -24,19 +24,20 @@ export function beforeHubTitle(route) {
 }
 
 // Validate the new section and exact copy before projecting only the Phase 7 delta.
-export function restoreEnGamesHub(document) {
+export function restoreEnGamesHub(document, { projectedColorPop = false } = {}) {
   const sections = document.querySelectorAll('[aria-labelledby="en-games-pick-heading"]');
-  assert.equal(sections.length, 1);
-  const [section] = sections;
-  const siblings = section.parentNode.childNodes.filter((node) => node.tagName);
-  assert.equal(siblings[siblings.indexOf(section) + 1]?.outerHTML, "<h2>Games in English</h2>");
-  const entries = choices.map(([id, label, hint]) =>
-    `<li><a id="en-games-pick-${id}" href="/en/games/${id}" class="en-button choice"><span class="label"><strong>${label}</strong><span>${hint}</span></span><span class="arrow" aria-hidden="true">→</span></a></li>`).join("");
-  const expected = '<section class="picker" aria-labelledby="en-games-pick-heading"><h2 id="en-games-pick-heading">Pick a game</h2>' +
-    `<ul class="choices" role="list">${entries}</ul></section>`;
-  assert.equal(section.outerHTML.replace(/\bGamesHub-module__[\w-]+__(picker|choices|choice|label|arrow)\b/g, "$1"), expected);
-  section.remove();
-
+  assert.equal(sections.length, projectedColorPop ? 0 : 1);
+  if (!projectedColorPop) {
+    const [section] = sections;
+    const siblings = section.parentNode.childNodes.filter((node) => node.tagName);
+    assert.equal(siblings[siblings.indexOf(section) + 1]?.outerHTML, "<h2>Games in English</h2>");
+    const entries = choices.map(([id, label, hint]) =>
+      `<li><a id="en-games-pick-${id}" href="/en/games/${id}" class="en-button choice"><span class="label"><strong>${label}</strong><span>${hint}</span></span><span class="arrow" aria-hidden="true">→</span></a></li>`).join("");
+    const expected = '<section class="picker" aria-labelledby="en-games-pick-heading"><h2 id="en-games-pick-heading">Pick a game</h2>' +
+      `<ul class="choices" role="list">${entries}</ul></section>`;
+    assert.equal(section.outerHTML.replace(/\bGamesHub-module__[\w-]+__(picker|choices|choice|label|arrow)\b/g, "$1"), expected);
+    section.remove();
+  }
   const title = document.querySelector("title");
   assert.equal(title.textContent, `${after.title} | BeberGames`);
   title.set_content(`${before.title} | BeberGames`);
@@ -52,6 +53,6 @@ export function restoreEnGamesHub(document) {
     element.setAttribute("content", before[field]);
   }
   const intro = document.querySelector(".en-page-header .en-intro");
-  assert.equal(intro.innerHTML, after.intro);
+  assert.equal(intro.innerHTML, projectedColorPop ? before.intro : after.intro);
   intro.set_content(before.intro);
 }

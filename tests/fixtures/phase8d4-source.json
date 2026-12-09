@@ -1,0 +1,9 @@
+{
+    "components/games/english/GameSetup.tsx":  "00071c78585d62e0e8470c704f07f72aa51d843d91acafb862d64fb7d287f0f3",
+    "components/games/kings-cup/KingsCupGame.tsx":  "edd21ed35a2303856cf66677017d890aecf32d44c172383f6d1a71daff40bc91",
+    "components/games/never-have-i-ever/NeverHaveIEverGame.tsx":  "543d1c345c6270762d29f485b047ef41845456b6391ab81f9778e38d013d1a10",
+    "components/games/most-likely-to/MostLikelyToGame.tsx":  "e43a0178ee5e24dc8711b81c683f287f9f19faf894f750c251a5558ab40ee0e2",
+    "components/games/truth-or-dare/TruthOrDareGame.tsx":  "f4b4afd842a586e20abf7937f02b42b01dce33b9c513300875768cc81b8722d5",
+    "components/layout/english/EnglishDesign.module.css":  "293e2c7df48738823aabaaede30a78ad09c37e7172fe3ab5f28f07861318b93f",
+    "app/(english)/en/games/page.tsx":  "28c927a2f4b958b597135a41258dc2258d3cd51baabc3d3bcdad5499c26f0692"
+}

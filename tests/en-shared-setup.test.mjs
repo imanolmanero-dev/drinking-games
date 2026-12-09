@@ -14,17 +14,21 @@ test("Truth or Dare preserves the compact solid gameplay shell outside setup", (
  assert.ok(rule, "all non-setup states must retain their gameplay-only rule");
  const declarations = Object.fromEntries(rule[1].split(";").filter(value => value.trim()).map(value => value.split(":").map(part => part.trim())));
  assert.equal(declarations["max-width"], "752px");
- assert.equal(declarations["margin-inline"], "auto");
- assert.equal(declarations.background, "var(--surface)");
+ const shell = css.match(/\.root\s+:global\(\.en-tod-game\)\s*\{([^}]+)\}/);
+ assert.match(shell[1], /margin-inline: auto;/);
+ assert.match(shell[1], /background: var\(--tod-shell\);/);
 });
-for (const [slug, name, id] of [["truth-or-dare", "TruthOrDareGame", "tod"], ["kings-cup", "KingsCupGame", "kc"]]) {
+for (const [slug, name, id] of [["kings-cup", "KingsCupGame", "kc"]]) {
  test(slug + " shares setup with real game fields and safety meaning", () => {
  const Game = require("../components/games/" + slug + "/" + name + ".tsx").default;
  const doc = parse(renderToStaticMarkup(createElement(Game)));
  assert.ok(doc.querySelector(".en-shared-setting-up .en-setup-panel"));
- const select = doc.querySelector("#" + id + "-player-count");
- assert.deepEqual(select.querySelectorAll("option").map(n => Number(n.getAttribute("value"))), Array.from({length:11},(_,i)=>i+2));
- assert.equal(doc.querySelector('label[for="' + id + '-player-count"]').textContent, "Players");
+ const stepper = doc.querySelector(".en-player-stepper");
+ assert.equal(stepper.getAttribute("role"), "group");
+ assert.equal(doc.getElementById(stepper.getAttribute("aria-labelledby")).textContent, "Players");
+ assert.equal(doc.getElementById(stepper.getAttribute("aria-describedby")).textContent, "2–12 players");
+ assert.equal(stepper.querySelector("output").textContent, "4");
+ assert.deepEqual(stepper.querySelectorAll("button").map(n => n.getAttribute("aria-label")), ["Remove one player", "Add one player"]);
  assert.equal(Boolean(doc.querySelector("#tod-category")), id === "tod");
  assert.equal(doc.querySelectorAll(".en-setup-start").length, 1);
  assert.ok(doc.querySelector(".en-setup-start").range[0] < doc.querySelector(".en-setup-note").range[0]);

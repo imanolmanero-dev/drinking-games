@@ -1,98 +1,52 @@
-# English game detail design system
+﻿# English Dark Color Pop design system
 
-Status: **APPROVED CONTRACT / IMPLEMENTED LOCALLY**. Publication and independent audit are separate gates. This is the single detailed visual specification for English game detail pages. Phase documents record implementation decisions and validation, not copies of this contract.
+The English edition uses the approved V6.1 visual direction across discovery, games and reading pages. This file documents the production conventions. Phase 8E release evidence lives in [the final review](../build/phase8-final-review/REVIEW.md).
 
-## Scope
+## Visual tokens
 
-Applies to `/en/games/kings-cup`, `/en/games/truth-or-dare`, and future published EN game detail pages. It does not redesign the games hub, home, guides, legal pages, or Spanish pages. King's Cup is the established composition reference; Truth or Dare retains its own identity and mechanics.
+`EnglishDesign.module.css` owns the English visual layer. Keep every rule under its `.root`. The English root loads Geist. Use Geist for headings, long-form text and controls. Use the italicized Georgia face for select display accents and the opening phrase on Never Have I Ever cards. Discovery headings reach 75 px. Editorial headings scale from 34 to 61 px, and the main reading column stays close to 68 characters with a 1.75 line height.
 
-## Page and hero
+| Role | Value | Use |
+| --- | --- | --- |
+| Canvas | `#16141e` | English backgrounds and dark focus edge |
+| Surface | `#2a2434` | Navigation, reading callouts and catalog surfaces |
+| Game shell | `#24212d` | Stable dark background around play |
+| Primary / supporting text | `#f7f0ff` / `#c5bbce` | Headings, copy and labels |
+| Default action / light link | `#d4b8ff` / `#e6cfff` | Discovery and reading |
+| Divider / interactive border | `#47394f` / `#776782` | Section separation and control boundaries |
+| Truth | `#d5b6ff` / `#382249` | Lavender face or action, dark ink |
+| Dare | `#d7ff82` / `#26381d` | Lime face or action, dark ink |
+| King’s Cup | `#ffbf78` / `#321e16` | Amber controls and deck progress |
+| Never Have I Ever | `#91e8d5` / `#152f29` | Mint statement face and controls |
+| Most Likely To | `#ffadc5` / `#3e2032` | Rose controls and spoken-vote cue |
 
-Use `EnglishPage variant="game-detail"` for new game detail pages. It opts into the existing wide page frame (currently 1120 px including page padding), without changing other page defaults. King's Cup already uses that frame through its existing route default and requires no migration.
+Use the existing 14 px radius for cards and 8–12 px for game controls. Inner keylines, restrained dot patterns and short shadows suggest printed cards. Keep illustration separate from text contrast. The local SVGs under `public/en/art/` provide individual cover and turn identities. Miniature marks on statement and prompt cards derive from those covers. Decorative imagery has empty alt text or `aria-hidden`. Never use lab URLs or remote artwork in production.
 
-Keep the H1 and introduction within their existing reading limits. An outer page width is not a requirement to stretch every line or game state. Preserve editorial content, metadata, heading semantics, and route behavior when changing presentation. Decoration is game-specific and optional; avoid repeating the main artwork in both hero and setup when it adds height without helping recognition.
+## Shared parts
 
-## Setup shell
+- `EnglishFrame` provides the masthead and main landmark. The shared footer and More disclosure use the English publication registry. Link to a reviewed language equivalent when available. For unpaired routes, offer the Spanish homepage. Preserve the registry’s hreflang relationships.
+- `EnglishCatalog` is the reusable discovery grid. Each card is one native link with approved cover art, title, play style and player guidance. Preserve keyboard focus around the full tile.
+- `EnglishPage` handles a reading page or wraps a playable detail page. The `playable` slot puts the active game before the introduction, while rules and FAQs remain server-rendered below it. Truth or Dare uses its approved composition with its own illustrated choices.
+- `GameSetup` and `GameCover` align the cover, setup heading, essential information, game-specific controls, Start, and supporting note. `PlayerStepper` is the shared control for King’s Cup and Truth or Dare. It defaults to four through each game’s setup and bounds the group to 2–12. `PromptProgress` pairs the visible statement or prompt count with a decorative native progress bar.
+- Reading pages use the same canvas, a restrained title, a single reading measure, underlined links and full-border callouts. The guide index groups seasonal and evergreen descriptions using existing headings. Halloween uses a warmer reading accent. Legal pages keep the plain reading layout.
 
-Reuse `.en-game`: surface background, restrained accent light, thin border, rounded corners, and shadow. Start from its existing 28 px radius and padding scale (32 px on larger screens; 20 px vertically / 16 px horizontally on small screens). These are shared defaults, not a reason to force unrelated content to identical dimensions. Height follows content; never crop instructions to make cards equal.
+## Setup and gameplay
 
-Use one setup heading followed by a cohesive setup body. A divider may separate the desktop heading from the body. Compact mobile headers can omit it. Scope all overrides beneath `.root` in `EnglishDesign.module.css`; do not modify Spanish/global prose rules.
+Keep a single setup heading and the main Start action in the initial mobile viewport where possible. Set configuration alongside the illustration above 767 px and let artwork shrink alongside the heading below it. Truth or Dare retains its approved 660 px setup breakpoint. Keep artwork boxes and minimum touch targets stable. Let prompts, help copy and action rows fit their content.
 
-## Desktop setup
+In play, the primary artifact has the greatest emphasis within a shell of up to 752 px. King’s Cup presents a face-down deck before the draw, then the rank, suit and rule as a playing card. Remaining cards and Kings remain visible. Truth or Dare uses distinct lavender and lime faces and actions. Never Have I Ever styles the opening phrase separately while presenting the complete original statement to assistive technology. Most Likely To puts the question first and uses a static 1–2–3 cue for the group’s spoken count. Each game keeps its own reducer and turn controls.
 
-Reuse `.en-setup` when artwork and configuration fit alongside one another. Its starting proportion is approximately `1 / 1.6`, with a 32 px gap. The artwork column should balance the configuration, not become an empty oversized panel. Keep controls at their usable size rather than stretching them to fill a column.
+Use the existing primary and secondary controls. Put Next or Draw beside the current content, leave Skip easy to reach, and separate session actions visually. Use real disabled states for depleted decks and stepper bounds. Use labelled controls and unique IDs. The full clickable category radio tile is the target, with native arrow-key movement.
 
-Truth or Dare uses this grid with a full-width setup heading, artwork on the left and configuration on the right. Its desktop illustration uses the existing artwork at its natural size. The configuration remains readable at 768 px; narrower screens use the compact treatment below.
+## Accessibility and verification
 
-## Artwork
+Follow the visible 3 px keyboard focus treatment with a dark outer edge. The stepper buttons and primary game controls are at least 48 px in both dimensions. Start is at least 54 px high. Accessible headings and progress text announce the current state. Preserve each game’s focus transfer between setup, turns and completion. Prompt reveals retain focus while the card edge displays the indication. When refocusing a heading, recover it only if it is outside the viewport. Keep responsive wrapping, both text and control contrast, and reduced-motion behavior.
 
-Communicate the game's identity: cards/crown/draw for King's Cup; question/exclamation/choice for Truth or Dare. Reuse the existing `EnglishArtwork.tsx` components. Size or position them through scoped wrappers; do not draw another version for each placement.
+Review gameplay at 320×844, 390×844, 768×1024 and 1440×900. Include the longest prompt, a full session, replays, optional skips, disabled choices and end states. Compare the opening position and focus order on mobile. Check guides and secondary routes at representative mobile and desktop widths with their navigation and language links.
 
-Artwork is decorative, `aria-hidden`, noninteractive, and unnecessary to understand controls. Use lightweight HTML/CSS/SVG, without remote images or services. Balance visible visual weight rather than imposing identical image boxes on different illustrations. Decorative lettering may shrink; meaningful instructions must remain in normal text.
+## Adding an English game
 
-## Configuration
-
-Present one reading path: introduction → game metadata → labelled controls → primary CTA → supporting/responsible copy. Align these groups within the configuration column. Supporting copy sits below the CTA with less emphasis and no additional box. Preserve voluntary passing, stopping, and optional alcohol wording.
-
-## Metadata
-
-Keep facts compact and secondary, with natural wrapping. Separate facts such as prompt/deck size and equipment from editable values such as player count. Helper text belongs with its control. Facts and gameplay counters need not contain identical information across games; use consistent hierarchy without adding redundant badges.
-
-## Controls
-
-Use native buttons and selects where appropriate, explicit labels, unique IDs, accessible names, and visible limits. Preserve actual disabled behavior at bounds. Both games use PlayerCountField: a labelled native 2–12 select, at least 48 px high, with 18 px values and associated range help. The former oversized value and stepper are superseded.
-
-## CTA and action hierarchy
-
-Use `.en-button` and its existing primary/danger variants. The setup primary action belongs to the configuration and uses its available width, including on mobile. Do not apply an unrelated narrow maximum that isolates it from the controls.
-
-During play, one primary action or a balanced set of meaningful choices should dominate. Keep passing easy to find. Session actions have lower visual emphasis and remain separate from turn actions. A quieter appearance must not shrink their usable targets.
-
-## Gameplay
-
-The prompt, card, or central decision has the strongest emphasis; turn and progress support it. Group turn actions with the active content and place session controls separately. Preserve focus transfer and announcements when the state changes.
-
-Gameplay width follows its content. Truth or Dare intentionally retains its previous compact shell (752 px maximum, with a 640 px inner reading area), even though setup uses the wide frame. Choice, prompt, and final share that compact frame. King's Cup retains room for a card and rule side by side. Do not stretch text prompts to the full setup width or force both mechanics into one component.
-
-## Responsive
-
-Use two setup columns only while artwork and configuration fit without squeezing text or controls. The current starting breakpoint is 768 px; validate content around it rather than treating it as a device classification.
-
-Below that width, configuration is one column. Both games place compact artwork beside its heading in the header area, then a full-width introduction, metadata, labelled player selector, full-width CTA and supporting copy. This header pairing is not a two-column mobile form. The artwork wrapper is compact, not a separate 250–300 px block. Allow the heading and metadata to wrap at 320 px.
-
-Keep heights intrinsic for text and controls. An artwork-only box can reserve space. Do not introduce page overflow, clipped focus rings or overlapping controls. Compare access to Start with the previous mobile version so decoration does not add a large scroll burden.
-
-## Accessibility
-
-Maintain visible keyboard focus, logical DOM/tab order, native semantics and explicit control labels. Primary controls should be at least 48 px high. Keep disabled elements genuinely disabled and available choices in a stable position. Labels, symbols, counts and border treatment supplement color. Decorative artwork receives no focus. Respect reduced motion and do not require animation to understand state.
-
-## Client boundary and performance
-
-Pages and editorial content remain Server Components. State and event handlers stay in the specific game's existing client island. Presentation reuse must not introduce a provider or another client entry point.
-
-No new dependencies, services, remote images or unnecessary functional JavaScript. Artwork stays static. Home, hub and guides must not load a game's interactive module just to show its illustration. Check loaded production scripts when changing imports, and record relevant bundle differences in the phase report.
-
-## Reuse and justified exceptions
-
-Start with `EnglishPage`, `.en-game`, `.en-setup`, existing buttons and artwork. Extract a component only when repeated structure creates real divergence; do not centralize game state or mechanics to share a surface.
-
-Shared setup consolidation supersedes the legacy setup exceptions: both games use GameSetup and PlayerCountField. Gameplay layouts remain distinct.
-
-## Acceptance checklist
-
-- [ ] Review setup and all relevant game states at 320×844, 390×844, 768×1024 and 1440×900.
-- [ ] Compare against approved EN games: common system, distinct identity.
-- [ ] Confirm balanced desktop setup and cohesive metadata/control/CTA grouping.
-- [ ] Confirm compact mobile artwork, wrapping and prompt readability.
-- [ ] Record document/body client and scroll widths; no real horizontal overflow or clipping.
-- [ ] Check keyboard order, focus visibility/transfer, labels, targets and disabled states.
-- [ ] Preserve game behavior, optional passing and responsible-play meaning.
-- [ ] Sanity-check existing games and hub after shared presentation changes.
-- [ ] Preserve SEO, route inventory, Spanish content and English isolation.
-- [ ] Run required unit/type/lint/build/export/audit gates and compare with a baseline.
-- [ ] Check client boundaries and loaded scripts; document relevant size changes.
-- [ ] Record evidence and exceptions in the phase document; complete independent audit before integration.
-
-## Shared setup implementation
-
-GameSetup composes artwork, introduction, secondary facts, fields, Start game and supporting note. The parent section owns the single heading and focus ref. Fields use 10 px internal gaps; setup groups use 20 px desktop / 16 px mobile gaps. Start uses a full-width 56 px minimum gradient button with 16 px text. Safety notes follow Start in 14 px text without a separate box. Both games retain compact 72 px mobile artwork beside the heading; desktop artwork remains beside configuration. Optional children contain real game-specific controls only. No provider or new client entry is introduced.
+1. Confirm the original rules, participation guidance and publication status in the route registry. Keep the engine and content independent from the Spanish edition.
+2. Use `EnglishPage`, `GameSetup` and the existing buttons, with a client boundary limited to the playable engine. Keep editorial content on the server and leave the English ad, CMP, analytics and PWA isolation intact.
+3. Reuse an approved local cover and add a single distinctive accent and play artifact. Use the existing setup fields and accessible progress patterns where they fit the mechanic.
+4. Record any deliberate exception. Run the production static export, validate the route and metadata, and compare the Spanish export and English route inventory before requesting owner approval.

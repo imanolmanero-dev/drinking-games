@@ -1,0 +1,11 @@
+{
+    "app/(english)/en/games/kings-cup/page.tsx":  "5fed0f6561f2232bd17abe8657fe88e000fc331bdc3627d4b8a5941629fe4da2",
+    "app/(english)/en/games/never-have-i-ever/page.tsx":  "6dd866e53317e72fe1995719a5fb543f3f125335ad53f09bd2ed69039086c509",
+    "app/(english)/en/games/most-likely-to/page.tsx":  "86edab0611ec9215bdc8e78a83e21af4d722c6ac0dcbbf05ea31cb406c39fe68",
+    "components/games/english/GameSetup.tsx":  "09f4ecbe1a3faa8cdc4132f5df0c5c3b113c1ad08ebff61379c2b1790287c71d",
+    "components/games/kings-cup/KingsCupGame.tsx":  "1073d3faf8dc3bc3ea22154940e9ad9de65060ec4406f87f0eb49120adaaf1f1",
+    "components/games/never-have-i-ever/NeverHaveIEverGame.tsx":  "51674c857b7dcd342d04e90f2c5883ce790eefbff935657f9e7c5915319ad948",
+    "components/games/most-likely-to/MostLikelyToGame.tsx":  "c0c99476cc01c9224e3a16f87330737e545baedf7307893aae142df5e1dccd03",
+    "components/layout/english/EnglishPage.tsx":  "7dec823976951e6677acccf75ec84f03a2c30428d2da58f62b716221aae9655c",
+    "components/layout/english/EnglishDesign.module.css":  "d457af430baaba63a7b48f6015a5eaa856092a9e3b2fb6d0b9cee68b26fb93bf"
+}

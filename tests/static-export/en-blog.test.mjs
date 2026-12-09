@@ -115,7 +115,7 @@ test("all four exported incoming guide links use count-neutral labels without ch
     const anchor = page.getElementById(id);
     assert.equal(anchor.tagName, "A");
     assert.equal(anchor.getAttribute("href"), path);
-    assert.match(anchor.textContent, /drinking games for two guide$/i);
+    assert.match(anchor.textContent, pathname === "/en" ? /drinking games for two, with or without/i : /drinking games for two guide$/i);
     assert.doesNotMatch(anchor.textContent, /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:easy\s+)?(?:drinking\s+)?games\b/i);
   }
   assert.equal(doc.getElementById("without-cards").textContent, "Seven games with no equipment");

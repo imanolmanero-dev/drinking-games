@@ -10,9 +10,8 @@ export const generateMetadata = englishPageMetadata("kings-cup", KINGS_CUP_TITLE
 
 export default function KingsCupPage() {
   return (
-    <EnglishPage routeId="kings-cup" title="King's Cup Drinking Game" intro="Play King's Cup free online with a 52-card deck, Waterfall, and a physical cup in the middle. Learn every card rule below, share one screen, and pass whenever you want. Alcohol is optional.">
+    <EnglishPage routeId="kings-cup" playable={<KingsCupGame />} title="King's Cup Drinking Game" intro="Play King's Cup free online with a 52-card deck, Waterfall, and a physical cup in the middle. Learn every card rule below, share one screen, and pass whenever you want. Alcohol is optional.">
       <GameJsonLd name="King's Cup Drinking Game" description={KINGS_CUP_DESCRIPTION} url="https://bebergames.com/en/games/kings-cup" locale="en-US" />
-      <KingsCupGame />
 
       <h2 id="how-to-play">How to Play King&apos;s Cup</h2>
       <p>King&apos;s Cup is a group card game where each rank tells you what to do: choose someone for a sip, start a word round, or add to the cup in the middle. Rules vary between groups. This page uses familiar English-language card meanings with small, optional sips and gender-neutral group rules.</p>

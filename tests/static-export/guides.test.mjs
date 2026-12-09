@@ -15,9 +15,9 @@ test("Guides directory exports editorial choices, metadata, breadcrumb and exact
   assert.ok(doc.getElementById("guides-games"));
   assert.equal(doc.querySelectorAll("h1").length, 1);
   for (const path of ["en", "en/games", "en/guides", "en/blog/how-to-choose-a-drinking-game", "en/games/never-have-i-ever"]) {
-    const nav = read(path).querySelectorAll('.en-nav-links a');
-    assert.deepEqual(nav.map(n => n.textContent.trim()), ["Home", "Games", "Guides", "About", "Contact"]);
-    assert.deepEqual(nav.map(n => n.getAttribute("href")), ["/en", "/en/games", "/en/guides", "/en/about", "/en/contact"]);
+    const nav = read(path).querySelectorAll('.en-nav-links a').filter(link => link.getAttribute("id") !== "language-switch");
+    assert.deepEqual(nav.map(n => n.textContent.trim()), ["Games", "Guides", "Home", "About", "Contact"]);
+    assert.deepEqual(nav.map(n => n.getAttribute("href")), ["/en/games", "/en/guides", "/en", "/en/about", "/en/contact"]);
     assert.equal(nav.some(n => n.hasAttribute("aria-current")), false);
   }
 });

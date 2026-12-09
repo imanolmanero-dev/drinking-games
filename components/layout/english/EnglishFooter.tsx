@@ -1,6 +1,5 @@
 import EnglishLink from "./EnglishLink";
 import type { RouteId } from "@/lib/i18n/routes";
-import { BrandMark } from "./EnglishArtwork";
 
 const navigation: RouteId[] = ["about", "contact", "privacy", "cookies", "terms"];
 
@@ -9,7 +8,7 @@ export default function EnglishFooter() {
     <footer className="en-footer">
       <div className="en-footer-inner">
         <div className="en-footer-top">
-          <p className="en-footer-brand"><BrandMark />BeberGames · Good company. Your pace.</p>
+          <p className="en-footer-brand">BeberGames <span>· Good company. Your pace.</span></p>
           <nav aria-label="Footer navigation" className="en-footer-links">
             {navigation.map((id) => <EnglishLink key={id} routeId={id} id={`en-footer-${id}`} />)}
           </nav>

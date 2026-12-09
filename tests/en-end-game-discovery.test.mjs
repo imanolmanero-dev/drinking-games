@@ -44,9 +44,9 @@ for (const [folder, component, prefix, end, replay, setup] of [
     assert.equal(link.type, "a");
     assert.equal(link.props.href, "/en/games");
     assert.equal(link.props.children, "Choose another game");
-    assert.equal(link.props.className, "en-button");
+    assert.equal(link.props.className, prefix === "tod" ? "en-tod-control" : "en-button");
     assert.equal(link.props.onClick, undefined);
-    assert.match(find(replay).props.className, /en-button-primary/);
+    assert.match(find(replay).props.className, prefix === "tod" ? /en-tod-primary/ : /en-button-primary/);
     assert.ok(find(setup));
     click(replay);
     assert.equal(find(linkId), undefined);

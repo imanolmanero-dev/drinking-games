@@ -21,39 +21,44 @@ test("related games copy remains count-neutral", () => {
   assert.doesNotMatch(doc.textContent, /both playable options/);
 });
 
-test("each hub game keeps its artwork and Truth or Dare places the same decoration inside its wide setup", () => {
-  const cards = hub.querySelectorAll(".en-catalog-card");
-  const kings = cards.find((card) => card.querySelector("#en-catalog-kings-cup"));
-  const truth = cards.find((card) => card.querySelector("#en-catalog-truth-or-dare"));
-  assert.ok(kings.querySelector(".en-card-art .en-art-crown"));
-  assert.equal(kings.querySelector(".en-tod-art"), null);
-  assert.equal(truth.querySelector(".en-card-art"), null);
-  assert.equal(truth.querySelector(".en-tod-art").getAttribute("aria-hidden"), "true");
-  assert.match(truth.querySelector(".en-tod-art-truth").textContent, /TRUTH\?/);
-  assert.match(truth.querySelector(".en-tod-art-dare").textContent, /DARE!/);
-  assert.ok(doc.querySelector("article.en-page-wide"));
-  assert.equal(doc.querySelector(".en-setup-art .en-tod-art").toString(), truth.querySelector(".en-tod-art").toString());
+test("both catalogs use self-hosted covers and Truth or Dare keeps its wide setup artwork", () => {
+  for (const [page, prefix] of [[hub, "catalog"], [home, "home"]]) {
+    for (const slug of ["truth-or-dare", "kings-cup", "never-have-i-ever", "most-likely-to"]) {
+      const tile = page.getElementById(`en-${prefix}-${slug}`);
+      assert.equal(tile.tagName, "A");
+      assert.equal(tile.querySelectorAll("a, button").length, 0);
+      const image = tile.querySelector("img");
+      assert.equal(image.getAttribute("alt"), "");
+      assert.equal(image.getAttribute("src"), `/en/art/${slug}.svg`);
+      assert.ok(existsSync(`out/en/art/${slug}.svg`));
+    }
+  }
+  assert.ok(doc.querySelector("article.en-tod-page"));
+  const setupArt = doc.querySelector(".en-tod-cover img");
+  assert.equal(setupArt.getAttribute("alt"), "");
+  assert.equal(setupArt.getAttribute("src"), "/en/art/truth-or-dare.svg");
   assert.equal(doc.querySelector(".en-header-decoration"), null);
   assert.equal(home.querySelector(".en-header-decoration"), null);
   assert.equal(hub.querySelector(".en-header-decoration"), null);
   assert.equal(guide.querySelector(".en-header-decoration"), null);
 });
 
-test("setup exports a labelled native selector and separate game facts", () => {
-  const select = doc.getElementById("tod-player-count");
-  assert.equal(select.getAttribute("aria-describedby"), "tod-player-range");
-  assert.equal(select.querySelector("option[selected]").getAttribute("value"), "4");
-  assert.equal(doc.getElementById("tod-player-range").textContent, "2–12 players");
-  assert.deepEqual(doc.querySelectorAll(".en-setup-facts li").map((item) => item.textContent), [`${TOTAL_PROMPTS} prompts`, "No materials", "One shared screen"]);
+test("setup exports a labelled player stepper and three radio decks with source counts", () => {
+  const stepper = doc.querySelector(".en-player-stepper");
+  assert.equal(stepper.getAttribute("aria-describedby"), "tod-player-range");
+  assert.equal(stepper.querySelector("output").textContent, "4");
+  assert.equal(doc.getElementById("tod-player-range").textContent, "2–12 around one phone");
+  assert.deepEqual(stepper.querySelectorAll("button").map(button => button.getAttribute("aria-label")), ["Remove one player", "Add one player"]);
   const category = doc.getElementById("tod-category");
-  assert.equal(doc.querySelector('label[for="tod-category"]').textContent, "Category");
-  assert.equal(category.tagName, "SELECT");
+  assert.equal(category.querySelector("legend").textContent, "Pick a deck");
+  assert.equal(category.tagName, "FIELDSET");
   assert.equal(category.getAttribute("aria-describedby"), "tod-category-help");
-  assert.equal(category.querySelector("option[selected]").getAttribute("value"), "classic");
-  assert.deepEqual(category.querySelectorAll("option").map((option) => [option.getAttribute("value"), option.textContent]), [["classic", "Classic"], ["party", "Party"], ["both", "Both"]]);
-  assert.match(doc.getElementById("tod-category-help").textContent, new RegExp(`${PROMPT_POOLS.classic.truths.length + PROMPT_POOLS.classic.dares.length} prompts`));
-  assert.equal(doc.getElementById("tod-player-decrease"), null);
-  assert.equal(doc.getElementById("tod-player-increase"), null);
+  assert.equal(category.querySelector("input[checked]").getAttribute("value"), "classic");
+  const classic = PROMPT_POOLS.classic.truths.length + PROMPT_POOLS.classic.dares.length;
+  const party = PROMPT_POOLS.party.truths.length + PROMPT_POOLS.party.dares.length;
+  assert.deepEqual([classic, party, TOTAL_PROMPTS], [60, 100, 160]);
+  assert.deepEqual(category.querySelectorAll("label").map(label => [label.querySelector("input").getAttribute("value"), label.querySelector("small").textContent]),
+    [["classic", `${classic} prompts`], ["party", `${party} prompts`], ["both", `${TOTAL_PROMPTS} prompts`]]);
 });
 
 test("Truth or Dare exports a self-canonical English game with useful static content", () => {
@@ -76,7 +81,7 @@ test("Truth or Dare exports a self-canonical English game with useful static con
   assert.match(doc.textContent, /Passing never carries a penalty/);
   assert.match(doc.textContent, /Alcohol is optional/);
   assert.match(doc.textContent, /When all Truths have appeared/);
-  assert.match(doc.querySelector(".en-intro").textContent, new RegExp(`${TOTAL_PROMPTS} original prompts`));
+  assert.match(doc.querySelector(".en-tod-rules > p").textContent, new RegExp(`${TOTAL_PROMPTS} original prompts`));
   for (const [category, { truths, dares }] of Object.entries(PROMPT_POOLS)) {
     const editorial = doc.textContent;
     assert.match(editorial, new RegExp(`${category === "classic" ? "Classic" : "Party"}.*${truths.length} Truths.*${dares.length}.*Dares`));
@@ -104,17 +109,16 @@ test("the two games and the two-person guide have contextual, resolving links", 
   assert.equal(hub.querySelectorAll(".en-catalog-card").length, 4);
   for (const card of hub.querySelectorAll(".en-catalog-card")) {
     assert.match(card.textContent, card.querySelector('a[href="/en/games/most-likely-to"]') ? /3–12 recommended players/ : /2–12 players/);
-    assert.match(card.textContent, /One shared screen/);
-    assert.match(card.textContent, /Play /);
+    assert.equal(card.querySelectorAll("a").length, 1);
   }
   assert.match(hub.getElementById("en-catalog-kings-cup").parentNode.textContent, /Digital deck/);
-  assert.match(hub.getElementById("en-catalog-truth-or-dare").parentNode.textContent, /No materials/);
+  assert.match(hub.getElementById("en-catalog-truth-or-dare").parentNode.textContent, /Questions & challenges/);
   assert.equal(guide.getElementById("two-truth-or-dare-game").getAttribute("href"), pathname);
   for (const [id, target] of [["tod-games", "/en/games"], ["tod-kings-cup", "/en/games/kings-cup"], ["tod-two-guide", "/en/blog/drinking-games-for-2"], ["tod-responsible", "/en/about#responsible-play"]]) {
     assert.equal(doc.getElementById(id).getAttribute("href"), target);
   }
-  assert.equal(doc.getElementById("tod-player-count").tagName, "SELECT");
-  assert.equal(doc.querySelector('label[for="tod-player-count"]').textContent, "Players");
+  assert.equal(doc.getElementById("tod-player-count").tagName, "OUTPUT");
+  assert.equal(doc.getElementById("tod-players-label").textContent, "Players");
   assert.equal(doc.getElementById("tod-start").getAttribute("type"), "button");
 });
 

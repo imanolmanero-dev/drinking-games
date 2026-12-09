@@ -9,11 +9,10 @@ const url = "https://bebergames.com/en/games/most-likely-to";
 export const generateMetadata = englishPageMetadata("most-likely-to", "Most Likely To Online — Play With Friends", description);
 
 export default function MostLikelyToPage() {
-  return <EnglishPage routeId="most-likely-to" variant="game-detail" title="Most Likely To Online"
+  return <EnglishPage routeId="most-likely-to" playable={<MostLikelyToGame />} variant="game-detail" title="Most Likely To Online"
     intro="Find out how your friends see the group. Share one screen, read a playful prompt and point together on three. Recommended for 3–12 adults who are comfortable voting about each other.">
     <GameJsonLd name="Most Likely To Online" description={description} url={url} locale="en-US" />
     <BreadcrumbJsonLd items={[{ name: "Home", url: "https://bebergames.com/en" }, { name: "Games", url: "https://bebergames.com/en/games" }, { name: "Most Likely To", url }]} />
-    <MostLikelyToGame />
     <h2 id="how-to-play">How to play Most Likely To</h2>
     <p>Choose someone to operate the screen and check that everyone is happy to be included. This works best with friends who enjoy light teasing. Agree to leave anyone out of a vote whenever they ask, without needing a reason.</p>
     <ol>

@@ -41,9 +41,15 @@ test("eleven English documents are indexable, self-canonical, en-US, and have un
   assert.equal(new Set(english.map((route) => route.page.title)).size, 16);
 });
 
-test("English output has no ads, PWA, analytics, forms or consent instrumentation", () => {
+test("English output has no ads, PWA, analytics, submission forms or consent instrumentation", () => {
   for (const { pathname, document } of english) {
-    assert.equal(document.querySelectorAll('link[rel="manifest"], ins.adsbygoogle, [data-ad-slot], meta[name="google-adsense-account"], form, input').length, 0, pathname);
+    assert.equal(document.querySelectorAll('link[rel="manifest"], ins.adsbygoogle, [data-ad-slot], meta[name="google-adsense-account"], form').length, 0, pathname);
+    const inputs = document.querySelectorAll("input");
+    const localRadios = {
+      "/en/games/truth-or-dare": '#truth-or-dare-game input[type="radio"][name="tod-deck"]',
+      "/en/games/never-have-i-ever": '#nhie-game input[type="radio"][name="nhie-category"]',
+    }[pathname];
+    assert.deepEqual(inputs, localRadios ? document.querySelectorAll(localRadios) : [], pathname);
     const scripts = document.querySelectorAll("script");
     assert.doesNotMatch(scripts.map((script) => script.outerHTML).join("\n"), /adsbygoogle|googlesyndication|doubleclick|InstallPWA|beforeinstallprompt|bg_pwa_dismissed|web3forms|google-analytics|googletagmanager|vercel\/insights|CookieBanner|VerdadRetoExperimentAd/);
     for (const script of document.querySelectorAll("script[src]")) {
@@ -74,7 +80,8 @@ test("all English internal links and fragments resolve, with unique interactive 
     assert.equal(new Set(ids).size, ids.length, pathname);
     const switchLink = document.querySelector("#language-switch");
     assert.equal(switchLink.getAttribute("href"), equivalentEs ?? "/");
-    assert.equal(switchLink.textContent, equivalentEs === null ? "Spanish home" : "ES");
+    assert.equal(switchLink.textContent, equivalentEs === null ? "Spanish home" : "Español");
+    assert.equal(switchLink.getAttribute("hreflang"), "es");
     for (const link of document.querySelectorAll("a")) {
       assert.ok(link.getAttribute("id"), `${pathname}: missing link ID`);
       const href = link.getAttribute("href");
@@ -87,7 +94,8 @@ test("all English internal links and fragments resolve, with unique interactive 
       if (url.hash) assert.ok(documentFor(url.pathname).getElementById(decodeURIComponent(url.hash.slice(1))), `${pathname} -> ${href}`);
       if (!/^\/en(?:\/|$)/.test(url.pathname)) assert.equal(link.getAttribute("id"), "language-switch");
     }
-    assert.deepEqual(document.querySelectorAll('nav[aria-label="Main navigation"] a').map((link) => link.textContent), ["Home", "Games", "Guides", "About", "Contact"]);
+    assert.deepEqual(document.querySelectorAll('nav[aria-label="Main navigation"] a').filter(link => link !== switchLink).map(link => link.textContent), ["Games", "Guides", "Home", "About", "Contact"]);
+    assert.equal(document.querySelector('nav[aria-label="Main navigation"] details #language-switch'), switchLink);
     assert.deepEqual(document.querySelectorAll('nav[aria-label="Footer navigation"] a').map((link) => link.textContent), ["About", "Contact", "Privacy", "Cookies", "Terms"]);
   }
 });

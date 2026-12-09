@@ -1,40 +1,31 @@
 import EnglishLink from "./EnglishLink";
+import LanguageSwitcher from "./LanguageSwitcher";
 import type { RouteId } from "@/lib/i18n/routes";
-import { BrandMark } from "./EnglishArtwork";
 
-type NavIconName = "home" | "games" | "about" | "contact";
-
-const navigation: { id: RouteId; label: string; icon: NavIconName }[] = [
-  { id: "home", label: "Home", icon: "home" },
-  { id: "games-hub", label: "Games", icon: "games" },
-  { id: "guides-hub", label: "Guides", icon: "games" },
-  { id: "about", label: "About", icon: "about" },
-  { id: "contact", label: "Contact", icon: "contact" },
-];
-
-function NavIcon({ name }: { name: NavIconName }) {
+export default function EnglishNav({ routeId }: { routeId: RouteId }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      {name === "home" && <><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></>}
-      {name === "games" && <><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></>}
-      {name === "about" && <><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></>}
-      {name === "contact" && <><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></>}
-    </svg>
-  );
-}
-
-export default function EnglishNav() {
-  return (
-    <header className="en-nav">
-      <div className="en-nav-inner">
-        <EnglishLink routeId="home" id="en-brand" className="en-brand"><BrandMark /><span>Beber<span className="en-brand-accent">Games</span></span></EnglishLink>
-        <nav aria-label="Main navigation" className="en-nav-links">
-          {navigation.map(({ id, label, icon }) => (
-            <EnglishLink key={id} routeId={id} id={`en-nav-${id}`} className={`en-nav-link${id === "games-hub" ? " en-nav-cta" : ""}`}>
-              <NavIcon name={icon} />
-              <span>{label}</span>
-            </EnglishLink>
-          ))}
+    <header className="en-pop-mast">
+      <div className="en-pop-wrap en-pop-mast-inner">
+        <EnglishLink routeId="home" id="en-brand" className="en-pop-brand">
+          <svg viewBox="0 0 34 36" aria-hidden="true">
+            <rect x="3" y="5" width="21" height="27" rx="4" transform="rotate(-12 14 18)" fill="currentColor" />
+            <rect x="9" y="4" width="21" height="27" rx="4" transform="rotate(10 20 18)" fill="currentColor" stroke="var(--en-pop-bg)" strokeWidth="2.5" />
+            <path d="m19 11 4 5-6 7-3-5Z" fill="var(--en-pop-bg)" />
+          </svg>
+          BeberGames
+        </EnglishLink>
+        <nav aria-label="Main navigation" className="en-nav-links en-pop-nav">
+          <EnglishLink id="en-nav-games-hub" routeId="games-hub" />
+          <EnglishLink id="en-nav-guides-hub" routeId="guides-hub" />
+          <details className="en-pop-more">
+            <summary id="en-nav-more">More</summary>
+            <div>
+              <EnglishLink id="en-nav-home" routeId="home" />
+              <EnglishLink id="en-nav-about" routeId="about" />
+              <EnglishLink id="en-nav-contact" routeId="contact" />
+              <LanguageSwitcher routeId={routeId} locale="en-US" />
+            </div>
+          </details>
         </nav>
       </div>
     </header>

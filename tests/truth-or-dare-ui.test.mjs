@@ -50,30 +50,38 @@ function gameUI() {
     find,
     text: () => text(render()),
     click(id) { const node = find(id); assert.notEqual(node.props.disabled, true, id); node.props.onClick(); },
-    select(value) { find("tod-player-count").props.onChange({ target: { value: String(value) } }); },
-    category(value) { find("tod-category").props.onChange({ target: { value } }); },
+    playerCount: () => find("tod-player-count").props.children,
+    category(value) { find(`tod-deck-${value}`).props.onChange(); },
   };
 }
 
-test("native player select covers 2-12 and updates setup", () => {
+test("stepper defaults to four and stops at both player limits", () => {
   const ui = gameUI();
-  assert.equal(ui.find("tod-player-count").props.value, 4);
-  assert.equal(ui.find("tod-player-count").props["aria-describedby"], "tod-player-range");
-  for (const value of [2, 7, 12]) { ui.select(value); assert.equal(ui.find("tod-player-count").props.value, value); }
+  assert.equal(ui.playerCount(), 4);
+  for (let count = 4; count > 2; count--) ui.click("tod-minus");
+  assert.equal(ui.playerCount(), 2);
+  assert.equal(ui.find("tod-minus").props.disabled, true);
+  ui.find("tod-minus").props.onClick();
+  assert.equal(ui.playerCount(), 2);
+  for (let count = 2; count < 12; count++) ui.click("tod-plus");
+  assert.equal(ui.playerCount(), 12);
+  assert.equal(ui.find("tod-plus").props.disabled, true);
+  ui.find("tod-plus").props.onClick();
+  assert.equal(ui.playerCount(), 12);
 });
 
 test("category setup is labelled, defaults to Classic and updates the active session", () => {
   const ui = gameUI();
-  assert.equal(ui.find("tod-category").type, "select");
-  assert.equal(ui.find("tod-category").props.value, "classic");
+  assert.equal(ui.find("tod-category").type, "fieldset");
+  assert.equal(ui.find("tod-deck-classic").props.checked, true);
   assert.equal(ui.find("tod-category").props["aria-describedby"], "tod-category-help");
+  for (let count = 4; count < 12; count++) ui.click("tod-plus");
   for (const [category, size] of [["classic", 30], ["party", 50], ["both", 80]]) {
     ui.category(category);
-    assert.ok(ui.text().includes(`${size * 2} prompts. Changing setup starts fresh pools.`));
-    ui.select(12);
+    assert.ok(ui.text().includes(`${size * 2} prompts`));
     ui.click("tod-start");
-    assert.ok(ui.text().includes(`Prompts used: 0 / ${size * 2}`));
-    assert.match(ui.text(), new RegExp(`Truth${size} left!Dare${size} left`));
+    assert.ok(ui.text().includes(`0 of ${size * 2} prompts used`));
+    assert.match(ui.text(), new RegExp(`Truth${size} leftDare${size} left`));
     ui.click("tod-truth");
     ui.click("tod-skip");
     assert.match(ui.text(), /Player 2's turn/);
@@ -82,16 +90,16 @@ test("category setup is labelled, defaults to Classic and updates the active ses
     assert.match(ui.text(), /Player 3's turn/);
     ui.click("tod-finish");
     ui.click("tod-restart");
-    assert.ok(ui.text().includes(`Prompts used: 0 / ${size * 2}`));
+    assert.ok(ui.text().includes(`0 of ${size * 2} prompts used`));
     assert.match(ui.text(), /Player 1's turn/);
     ui.click("tod-back-setup");
-    assert.equal(ui.find("tod-category").props.value, category);
-    assert.equal(ui.find("tod-player-count").props.value, 12);
+    assert.equal(ui.find(`tod-deck-${category}`).props.checked, true);
+    assert.equal(ui.playerCount(), 12);
     // The finished-state setup binding preserves the selection too.
     ui.click("tod-start");
     ui.click("tod-finish");
     ui.click("tod-change-players");
-    assert.equal(ui.find("tod-category").props.value, category);
+    assert.equal(ui.find(`tod-deck-${category}`).props.checked, true);
   }
 });
 
@@ -109,18 +117,18 @@ for (const [category, count] of [["party", 50], ["both", 80]]) {
     ui.click("tod-next");
     assert.ok(ui.text().includes(`All ${count * 2} prompts were used.`));
     ui.click("tod-restart");
-    assert.ok(ui.text().includes(`Prompts used: 0 / ${count * 2}`));
+    assert.ok(ui.text().includes(`0 of ${count * 2} prompts used`));
   });
 }
 
 test("choices keep labels, symbols and a disabled exhausted type in its place", () => {
   const ui = gameUI();
   ui.click("tod-start");
-  assert.match(ui.text(), /\?Truth30 left!Dare30 left/);
+  assert.match(ui.text(), /Truth30 leftDare30 left/);
   for (let i = 0; i < 30; i++) { ui.click("tod-truth"); ui.click("tod-next"); }
   assert.equal(ui.find("tod-truth").props.disabled, true);
   assert.equal(ui.find("tod-dare").props.disabled, false);
-  assert.match(ui.text(), /\?Truth0 left!Dare30 left/);
+  assert.match(ui.text(), /Truth0 leftDare30 left/);
   ui.click("tod-dare");
   assert.match(ui.text(), /! Dare for Player/);
 });
@@ -128,15 +136,15 @@ test("choices keep labels, symbols and a disabled exhausted type in its place", 
 test("finish uses prompt only for one, preserves plural and restart/setup behavior", () => {
   for (const count of [0, 1, 2]) {
     const ui = gameUI();
-    ui.select(7);
+    for (let count = 4; count < 7; count++) ui.click("tod-plus");
     ui.click("tod-start");
     for (let i = 0; i < count; i++) { ui.click("tod-truth"); ui.click("tod-next"); }
     ui.click("tod-finish");
     assert.ok(ui.text().includes(`after ${count} ${count === 1 ? "prompt." : "prompts."}`));
     ui.click("tod-restart");
     assert.match(ui.text(), /Player 1's turn/);
-    assert.match(ui.text(), /Prompts used: 0 \/ 60/);
+    assert.match(ui.text(), /0 of 60 prompts used/);
     ui.click("tod-back-setup");
-    assert.equal(ui.find("tod-player-count").props.value, 7);
+    assert.equal(ui.playerCount(), 7);
   }
 });

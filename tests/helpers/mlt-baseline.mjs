@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { withoutColorPop } from "./phase8d1-source.mjs";
 const patches = JSON.parse(readFileSync(new URL("../fixtures/mlt-source.json", import.meta.url), "utf8"));
 // Project the two exact Phase 7 files before applying older reviewed changes.
 const phase7Hashes = new Map([
@@ -9,7 +10,7 @@ const phase7Hashes = new Map([
   ["tests/fixtures/en-routes.json", "946351fd36df956f0c9bde300ae9bcbecb5e1243a7e2cd4dd2aa77aab1b33a9f"],
 ]);
 export function withoutMostLikely(file, source) {
-  let value = source.replace(/\r\n/g, "\n");
+  let value = withoutColorPop(file, source);
   if (file === "app/(english)/en/blog/how-to-choose-a-drinking-game/page.tsx" &&
     createHash("sha256").update(value).digest("hex") === "b4513b947c207e365ac58b43ee7b8a90576b1c386970cf2fd0f2c2973ffe4a7e") {
     value = execFileSync("git", ["show", `e99e737c4346d988a13d9269e0cd4baede512e53:${file}`], { encoding: "utf8" });

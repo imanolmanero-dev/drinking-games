@@ -194,10 +194,10 @@ test("intent alignment preserves Spanish sources, both interactive games, shared
 test("four incoming guide anchors preserve their destination and use count-neutral wording", () => {
   assert.equal(publishedRoutes("en-US").find(({ id }) => id === "drinking-games-for-two").pathname, "/en/blog/drinking-games-for-2");
   for (const [file, id] of incomingGuideLinks) {
-    const anchors = [...read(file).matchAll(new RegExp(`<EnglishLink\\b[^>]*\\bid="${id}"[^>]*>([^<]*)</EnglishLink>`, "g"))];
+    const anchors = [...read(file).matchAll(new RegExp(`<EnglishLink\\b[^>]*\\bid="${id}"[^>]*>(.*?)</EnglishLink>`, "gs"))];
     assert.equal(anchors.length, 1, file);
     assert.match(anchors[0][0], /routeId="drinking-games-for-two"/);
-    assert.match(anchors[0][1], /drinking games for two guide$/i);
+    assert.match(anchors[0][1], id === "en-home-two-guide" ? /drinking games for two, with or without/i : /drinking games for two guide$/i);
     assert.doesNotMatch(anchors[0][1], /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:easy\s+)?(?:drinking\s+)?games\b/i);
   }
 });
@@ -248,7 +248,7 @@ function assertIncomingGuideSource(file, id, before, after, source) {
 test("historical EN guard rejects unexpected English copy beyond the approved anchor", () => {
   const [file, id, before, after] = incomingGuideLinks[0];
   const source = read(file);
-  const mutated = source.replace(after, "Unreviewed English guide copy");
+  const mutated = source.replace("Drinking games for two, with or without cards, dice, or alcohol.", "Unreviewed English guide copy");
   assert.notEqual(mutated, source);
   assertIncomingGuideSource(file, id, before, after, source);
   assert.throws(() => assertIncomingGuideSource(file, id, before, after, mutated), { code: "ERR_ASSERTION" });

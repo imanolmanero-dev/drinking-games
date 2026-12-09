@@ -7,43 +7,46 @@ import test from "node:test";
 import { readEnglishRouteContract, readRouteContract } from "../../scripts/audit-static-export.mjs";
 import { restoreEnGamesHub } from "../helpers/en-games-hub-export.mjs";
 import { discoveryGuide, restoreMostLikelyDiscovery } from "../helpers/most-likely-discovery-export.mjs";
+import { restorePreColorPopExport } from "../helpers/phase8d1-export.mjs";
 
 const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
 const hub = "/en/games";
 const documentFor = (root, route) => parse(readFileSync(join(root, route === "/" ? "index.html" : `${route.slice(1)}.html`), "utf8"));
 
-test("the exported hub has four quick choices before the illustrated catalog and resolving guide links", () => {
+test("the exported hub gives each published game one illustrated link and preserves guide links", () => {
   const document = documentFor("out", hub);
   const headings = document.querySelectorAll("h1").map((heading) => heading.textContent);
   assert.deepEqual(headings, ["Online drinking games"]);
   const ids = document.querySelectorAll("[id]").map((element) => element.id);
   assert.equal(new Set(ids).size, ids.length);
-  const quickLinks = document.querySelectorAll('a[id^="en-games-pick-"]');
-  assert.equal(quickLinks.length, 4);
-  for (const link of quickLinks) {
+  const gameLinks = document.querySelectorAll('.en-pop-catalog a[href^="/en/games/"]');
+  assert.deepEqual(gameLinks.map(link => link.id), ["en-catalog-truth-or-dare", "en-catalog-kings-cup", "en-catalog-never-have-i-ever", "en-catalog-most-likely-to"]);
+  for (const link of gameLinks) {
     const href = link.getAttribute("href");
-    const game = href.split("/").at(-1);
-    const cardLink = document.querySelector(`.en-catalog-card #en-catalog-${game}`);
-    assert.equal(cardLink.getAttribute("href"), href);
-    assert.ok(cardLink.closest(".en-catalog-card").querySelector(".en-catalog-art").childNodes.some((node) => node.tagName));
+    assert.ok(link.querySelector("img"));
+    assert.equal(document.querySelectorAll(`a[href="${href}"]`).length, 1);
     assert.ok(existsSync(join("out", `${href.slice(1)}.html`)), href);
   }
   for (const id of ["choice-guide", "two-guide", "no-cards"]) {
     const href = document.getElementById(`en-games-${id}`).getAttribute("href");
     assert.ok(existsSync(join("out", `${href.slice(1)}.html`)), href);
   }
-  restoreEnGamesHub(document);
+  restorePreColorPopExport(document, hub);
+  restoreEnGamesHub(document, { projectedColorPop: true });
 });
 
 test("the historical hub projection rejects changes outside its reviewed selector contract", () => {
   for (const [selector, attribute, value] of [
-    ["#en-games-pick-kings-cup", "href", "/en/games/most-likely-to"],
-    ["#en-games-pick-truth-or-dare", "tabindex", "-1"],
+    ["#en-catalog-kings-cup", "href", "/en/games/most-likely-to"],
+    ["#en-catalog-truth-or-dare", "tabindex", "-1"],
     ['meta[name="description"]', "content", "Other description"],
   ]) {
     const document = documentFor("out", hub);
     document.querySelector(selector).setAttribute(attribute, value);
-    assert.throws(() => restoreEnGamesHub(document), { code: "ERR_ASSERTION" });
+    assert.throws(() => {
+      restorePreColorPopExport(document, hub);
+      restoreEnGamesHub(document, { projectedColorPop: true });
+    }, { code: "ERR_ASSERTION" });
   }
 });
 
@@ -67,9 +70,9 @@ function publicMarkup(document) {
   return document.toString();
 }
 
-for (const [phase, baseline, restoreHub] of [
-  ["7", process.env.PHASE7_BASELINE_EXPORT, true],
-  ["7B", process.env.PHASE7B_BASELINE_EXPORT, false],
+for (const [phase, baseline, hasPhase7Hub] of [
+  ["7", process.env.PHASE7_BASELINE_EXPORT, false],
+  ["7B", process.env.PHASE7B_BASELINE_EXPORT, true],
 ]) {
   test(`all 87 public exports preserve markup against the Phase ${phase} baseline`, { skip: !baseline }, () => {
     const spanish = readRouteContract();
@@ -78,10 +81,15 @@ for (const [phase, baseline, restoreHub] of [
     assert.equal(english.length, 16);
     for (const { pathname } of [...spanish, ...english]) {
       const current = documentFor("out", pathname);
+      const historical = documentFor(baseline, pathname);
       restoreHistoricalSocialDescription(current);
-      if (pathname === hub && restoreHub) restoreEnGamesHub(current);
+      restorePreColorPopExport(current, pathname);
+      if (pathname === hub) {
+        restoreEnGamesHub(current, { projectedColorPop: true });
+        if (hasPhase7Hub) restoreEnGamesHub(historical);
+      }
       if (pathname === discoveryGuide) restoreMostLikelyDiscovery(current);
-      assert.equal(publicMarkup(current), publicMarkup(documentFor(baseline, pathname)), pathname);
+      assert.equal(publicMarkup(current), publicMarkup(historical), pathname);
     }
   });
 }

@@ -76,7 +76,8 @@ test("real equivalences and both switch directions match reviewed independent ro
       const link = render(LanguageSwitcher, { routeId: entry.id, locale }).querySelector("a");
       assert.equal(link.getAttribute("href"), href);
       assert.equal(link.getAttribute("hrefLang"), target);
-      assert.equal(link.textContent, target === "es" ? "ES" : "EN");
+      assert.equal(link.textContent, target === "es" ? "Español" : "English");
+      assert.equal(link.getAttribute("lang"), target);
     }
   }
 });

@@ -4,6 +4,7 @@ import { discoveryGuide, restoreMostLikelyDiscovery } from "../helpers/most-like
 import { restoreAlcoholCloseoutCopy, restoreHistoricalSocialDescription } from "../helpers/alcohol-closeout.mjs";
 import { projectRouletteExport } from "../helpers/roulette-export.mjs";
 import { applyGuideChanges } from "../helpers/affected-guides.mjs";
+import { restorePreColorPopExport } from "../helpers/phase8d1-export.mjs";
 import assert from 'node:assert/strict';
 import { compareTruthOrDareExport } from '../helpers/truth-or-dare-export.mjs';
 import test from 'node:test';
@@ -15,12 +16,13 @@ test('all 86 preflight pages preserve metadata, text, headings, links and JSON-L
  assert.equal(paths.length,86);
  const snapshot=(root,p)=>{
   const d=parse(readFileSync(`${root}/${p==='/'?'index':p.slice(1)}.html`,'utf8'));
+  if (root === "out") restorePreColorPopExport(d, p);
   if (root !== "out") applyGuideChanges(d, p);
     if (root === "out") restoreBombaCard(d, p);
     if (root === "out") restoreAlcoholCloseoutCopy(d, p);
   if (root === "out" && p === discoveryGuide) restoreMostLikelyDiscovery(d);
   if(root==='out'&&p==='/en/games'){
-   restoreEnGamesHub(d);
+   restoreEnGamesHub(d,{projectedColorPop:true});
    const added=d.querySelectorAll('.en-catalog-card').filter(c=>c.querySelector('#en-catalog-most-likely-to'));assert.equal(added.length,1);added[0].parentNode.remove();
   }
   if (root === "out") restoreHistoricalSocialDescription(d);

@@ -58,15 +58,17 @@ test("exported rules match the playable deck and physical central-cup instructio
   assert.doesNotMatch(doc.textContent, /gentler online adaptation|Crown moment|Five favorites|Story mix|group finale|Ace uses a wave/i);
 });
 
-test("home and registry-driven hub link both published English games", () => {
+test("home and registry-driven hub offer four full-tile game links in the approved order", () => {
   const hub = parse(read("out/en/games.html"));
-  const links = hub.querySelectorAll('.en-catalog a[href^="/en/games/"]');
-  assert.deepEqual(links.map((link) => link.getAttribute("href")), ["/en/games/never-have-i-ever", "/en/games/kings-cup", "/en/games/truth-or-dare", "/en/games/most-likely-to"]);
-  assert.equal(hub.getElementById("en-catalog-kings-cup").textContent, "Play King's Cup");
+  const links = hub.querySelectorAll('a[href^="/en/games/"]');
+  assert.deepEqual(links.map((link) => link.getAttribute("href")), ["/en/games/truth-or-dare", "/en/games/kings-cup", "/en/games/never-have-i-ever", "/en/games/most-likely-to"]);
+  assert.equal(hub.getElementById("en-catalog-kings-cup").querySelector("h3").textContent, "King's Cup");
   assert.doesNotMatch(hub.textContent, /no playable games/i);
   const home = parse(read("out/en.html"));
-  assert.equal(home.getElementById("en-home-kings-cup").getAttribute("href"), "/en/games/kings-cup");
-  assert.equal(home.getElementById("en-home-truth-or-dare").getAttribute("href"), "/en/games/truth-or-dare");
+  assert.deepEqual(home.querySelectorAll('.en-pop-picks a').map((link) => link.getAttribute("href")), ["/en/games/truth-or-dare", "/en/games/kings-cup", "/en/games/never-have-i-ever", "/en/games/most-likely-to"]);
+  assert.ok(hub.querySelector("section.en-pop-hub-info #en-games-two-guide"));
+  assert.equal(home.getElementById("en-home-games").getAttribute("href"), "/en/games");
+  assert.match(home.getElementById("en-home-games").textContent.trim(), /^Explore all games$/);
 });
 
 test("King's Cup is in the 85-URL union once, with no false ES or Ring of Fire hreflang", () => {
@@ -95,6 +97,7 @@ test("new copy and shipped game code exclude dangerous instructions and private 
   assert.doesNotMatch(copy, /chug(?:ging)?|finish your drink|drink the cup|down your drink|drink as fast|waterfall until|can't stop drinking|punishment drink|18\+|21\+|\bTODO\b|placeholder|lorem ipsum|thousands of players|#1|\b(jugadores|juegos|siguiente|privacidad)\b/i);
   assert.doesNotMatch(clientSource, /AppContext|AdSense|adsbygoogle|InstallPWA|localStorage|sessionStorage|document\.cookie|fetch\(|AudioContext|navigator\.vibrate/);
   assert.equal(doc.querySelectorAll('link[rel="manifest"], ins.adsbygoogle, [data-ad-slot], form, input').length, 0);
-  assert.equal(doc.querySelector("label").getAttribute("for"), "kc-player-count");
+  assert.equal(doc.getElementById("kc-player-count").tagName, "OUTPUT");
+  assert.equal(doc.querySelector(".en-player-stepper").getAttribute("aria-labelledby"), "kc-players-label");
   assert.equal(doc.getElementById("kc-start").getAttribute("type"), "button");
 });
