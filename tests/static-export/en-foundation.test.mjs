@@ -14,9 +14,9 @@ const absolute = (path) => path === "/" ? SITE_ORIGIN : `${SITE_ORIGIN}${path}`;
 const documentFor = (path) => parse(readFileSync(join("out", path === "/" ? "index.html" : `${path.slice(1)}.html`), "utf8"));
 const english = fixture.map((route) => ({ ...route, document: documentFor(route.pathname), page: audit.pages.find((page) => page.pathname === route.pathname) }));
 
-test("eleven English documents are indexable, self-canonical, en-US, and have unique titles/descriptions and one H1", () => {
-  assert.equal(english.length, 16);
-  assert.equal(audit.pages.filter((page) => /^\/en(?:\/|$)/.test(page.pathname)).length, 16);
+test("seventeen English documents are indexable, self-canonical, en-US, and have unique titles/descriptions and one H1", () => {
+  assert.equal(english.length, 17);
+  assert.equal(audit.pages.filter((page) => /^\/en(?:\/|$)/.test(page.pathname)).length, 17);
   const descriptions = [];
   for (const { pathname, title, h1, document, page } of english) {
     assert.ok(page, pathname);
@@ -37,8 +37,8 @@ test("eleven English documents are indexable, self-canonical, en-US, and have un
     descriptions.push(description[0].getAttribute("content"));
     assert.ok(document.querySelectorAll('link[rel="stylesheet"]').length > 0);
   }
-  assert.equal(new Set(descriptions).size, 16);
-  assert.equal(new Set(english.map((route) => route.page.title)).size, 16);
+  assert.equal(new Set(descriptions).size, 17);
+  assert.equal(new Set(english.map((route) => route.page.title)).size, 17);
 });
 
 test("English output has no ads, PWA, analytics, submission forms or consent instrumentation", () => {
@@ -48,6 +48,7 @@ test("English output has no ads, PWA, analytics, submission forms or consent ins
     const localRadios = {
       "/en/games/truth-or-dare": '#truth-or-dare-game input[type="radio"][name="tod-deck"]',
       "/en/games/never-have-i-ever": '#nhie-game input[type="radio"][name="nhie-category"]',
+      "/en/games/would-you-rather": '#wyr-game input[type="radio"][name="wyr-category"]',
     }[pathname];
     assert.deepEqual(inputs, localRadios ? document.querySelectorAll(localRadios) : [], pathname);
     const scripts = document.querySelectorAll("script");
@@ -61,9 +62,9 @@ test("English output has no ads, PWA, analytics, submission forms or consent ins
   }
 });
 
-test("hreflang is reciprocal, absolute, self-referencing and limited to seven real pairs", () => {
+test("hreflang is reciprocal, absolute, self-referencing and limited to eight real pairs", () => {
   const pairs = fixture.filter((route) => route.equivalentEs !== null);
-  assert.equal(pairs.length, 7);
+  assert.equal(pairs.length, 8);
   for (const page of audit.pages) {
     const pair = pairs.find((route) => route.pathname === page.pathname || route.equivalentEs === page.pathname);
     const expected = pair ? { es: absolute(pair.equivalentEs), "en-US": absolute(pair.pathname) } : {};
@@ -124,7 +125,7 @@ test("English social metadata uses en_US and a real English static image, never 
     }
     for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
       const schema = JSON.parse(script.textContent);
-      const expectedTypes = pathname === "/en/games/most-likely-to" ? ["WebApplication", "BreadcrumbList"] : pathname === "/en/guides" ? ["BreadcrumbList"] : pathname === "/en/games/never-have-i-ever" ? ["WebApplication", "BreadcrumbList", "FAQPage"] : pathname === "/en/games/kings-cup" ? ["WebApplication", "FAQPage"]
+      const expectedTypes = pathname === "/en/games/most-likely-to" ? ["WebApplication", "BreadcrumbList"] : pathname === "/en/guides" ? ["BreadcrumbList"] : ["/en/games/never-have-i-ever", "/en/games/would-you-rather"].includes(pathname) ? ["WebApplication", "BreadcrumbList", "FAQPage"] : pathname === "/en/games/kings-cup" ? ["WebApplication", "FAQPage"]
         : pathname === "/en/games/truth-or-dare" ? ["WebApplication"]
         : ["/en/blog/how-to-choose-a-drinking-game", "/en/blog/drinking-games-for-2", "/en/blog/drinking-games-without-cards"].includes(pathname) ? ["BlogPosting", "BreadcrumbList", "FAQPage"] : pathname === "/en/halloween-drinking-games" ? ["BreadcrumbList", "FAQPage"] : ["WebSite"];
       assert.ok(expectedTypes.includes(schema["@type"]));
@@ -136,7 +137,7 @@ test("English social metadata uses en_US and a real English static image, never 
 test("English sitemap entries have no artificial lastModified and no unexpected assets or pages", () => {
   const sitemap = parse(readFileSync("out/sitemap.xml", "utf8"));
   const entries = sitemap.querySelectorAll("url").filter((entry) => /^https:\/\/bebergames\.com\/en(?:\/|$)/.test(entry.querySelector("loc").textContent));
-  assert.equal(entries.length, 16);
+  assert.equal(entries.length, 17);
   for (const entry of entries) {
     const halloween = entry.querySelector("loc").textContent.endsWith("/halloween-drinking-games");
     assert.equal(entry.querySelectorAll("lastmod").length, halloween ? 1 : 0);

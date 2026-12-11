@@ -47,6 +47,7 @@ export default function DrinkingGamesWithoutCards() {
       </section>)}
       <h2 id="one-phone">One phone or just two players?</h2>
       <p>If nobody wants to invent prompts, <EnglishLink id="nc-truth-or-dare" routeId="truth-or-dare">play Truth or Dare</EnglishLink> on one shared phone. It supports 2–12 numbered players and lets you skip. The round-end toast described above is an optional table rule, not a consequence imposed by the app.</p>
+      <p>For a game where everyone can answer together, try <EnglishLink id="nc-wyr-online" routeId="would-you-rather">Would You Rather</EnglishLink>. One phone supplies both choices each round.</p>
       <p>Only two of you? Our <EnglishLink id="nc-two" routeId="drinking-games-for-two">drinking games for two guide</EnglishLink> adapts turns and guessing for a pair. That is a better fit than trying to make group voting work with two people. For other playable options, browse the <EnglishLink id="nc-games" routeId="games-hub">English games hub</EnglishLink>.</p>
       <h2 id="faq">Questions before you start</h2>
       {faqs.map(({ q, a }, index) => <section key={q} data-guide-faq aria-labelledby={`nc-faq-${index}`}><h3 id={`nc-faq-${index}`}>{q}</h3><p>{a}</p></section>)}

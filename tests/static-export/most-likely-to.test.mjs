@@ -14,7 +14,7 @@ test('Most Likely To exports an isolated playable page and exact fourth card',()
  const ids=doc.querySelectorAll('[id]').map(n=>n.id);assert.equal(new Set(ids).size,ids.length);
  const schemas=doc.querySelectorAll('script[type="application/ld+json"]').map(n=>JSON.parse(n.textContent));assert.deepEqual(schemas.map(s=>s['@type']),['WebApplication','BreadcrumbList']);assert.equal(schemas[0].inLanguage,'en-US');assert.equal(schemas[0].offers.priceCurrency,'USD');
  for(const s of ['one small sip or pass','each tied participant','Never count sips per vote','60 curated English prompts'])assert.ok(doc.textContent.includes(s));
- const hub=parse(readFileSync('out/en/games.html','utf8'));assert.equal(hub.querySelectorAll('.en-catalog-card').length,4);
- assert.deepEqual(publishedRoutes('en-US','game').map(r=>r.id),['never-have-i-ever','kings-cup','truth-or-dare','most-likely-to']);
+ const hub=parse(readFileSync('out/en/games.html','utf8'));assert.equal(hub.querySelectorAll('.en-catalog-card').length,5);
+ assert.deepEqual(publishedRoutes('en-US','game').map(r=>r.id),['would-you-rather','never-have-i-ever','kings-cup','truth-or-dare','most-likely-to']);
  assert.deepEqual(hub.querySelectorAll(`a[href="${route}"]`).map(link=>link.id),["en-catalog-most-likely-to"]);
 });

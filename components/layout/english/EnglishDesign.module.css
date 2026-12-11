@@ -1188,3 +1188,96 @@
 .root :global(.en-copy > :is(section[aria-labelledby="evergreen-guides"], section[aria-labelledby="seasonal-guides"]) > section p) {
   margin-top: 6px;
 }
+
+/* Two equally weighted choice cards in the shared game shell. */
+.root :global(.en-wyr-game) { --play-accent: #d3c7ff; --play-ink: #25213c; }
+.root :global(.en-pop-catalog-odd > li:last-child) { grid-column: 1 / -1; }
+.root :global(.en-pop-catalog-odd > li:last-child .en-pop-tile) {
+  display: grid;
+  grid-template-columns: minmax(100px, 30%) minmax(0, 1fr);
+  align-items: center;
+}
+.root :global(.en-pop-catalog-odd > li:last-child .en-pop-art) {
+  height: auto;
+  aspect-ratio: 1.65;
+  max-height: 120px;
+}
+.root :global(.en-wyr-categories) { --tod-edge: #776782; margin: 0; }
+.root :global(.en-wyr-categories .en-tod-deck-grid) { gap: 6px; }
+.root :global(.en-wyr-categories .en-tod-deck) {
+  grid-template-rows: auto 1fr auto;
+  padding: 8px 5px;
+}
+.root :global(.en-wyr-categories .en-tod-deck svg) { width: 19px; height: 19px; }
+.root :global(.en-wyr-categories .en-tod-deck strong) { font-size: 13px; line-height: 1.15; }
+.root :global(.en-wyr-categories .en-tod-deck small) { font-size: 11px; line-height: 1.25; }
+.root :global(.en-wyr-panel) { display: grid; gap: 14px; margin-top: 14px; }
+.root :global(.en-wyr-panel p) { margin: 0; }
+.root :global(.en-wyr-panel .en-prompt-progress) {
+  --prompt-progress-track: #51465f;
+  max-width: none;
+  color: var(--play-accent);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.root :global(.en-wyr-panel .en-prompt-progress progress) { height: 8px; }
+.root :global(.en-wyr-choices) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 14px;
+}
+.root :global(.en-wyr-game .en-wyr-choices li) {
+  --choice-face: #b9c5ff;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid #25213c;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 3px #25213c24, 0 4px 8px #12101b66;
+  background: var(--choice-face);
+  color: #25213c;
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: 650;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.root :global(.en-wyr-choices li::after) {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #25213c48;
+  box-shadow: -5px 0 #25213c48, -10px 0 #25213c48;
+}
+.root :global(.en-wyr-choices li:nth-child(2)) { --choice-face: #ffc0b4; }
+.root :global(.en-wyr-choices strong) {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 15px;
+}
+.root :global(.en-wyr-actions) { display: flex; gap: 8px; flex-wrap: wrap; }
+.root :global(.en-wyr-actions .en-button) { flex: 1 1 120px; min-height: 48px; }
+.root :global(.en-wyr-end) { border-top: 1px solid #47394f; padding-top: 12px; }
+@media (max-width: 520px) {
+  .root :global(.en-wyr-choices) { grid-template-columns: minmax(0, 1fr); }
+  .root :global(.en-wyr-game .en-wyr-choices li) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .root :global(.en-wyr-game .en-wyr-actions .en-button) { padding-inline: 8px; }
+}

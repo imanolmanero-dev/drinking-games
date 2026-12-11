@@ -7,6 +7,7 @@ import { Scale, Plus, X, Users, ChevronRight, RotateCcw, Shuffle, Clock, BookOpe
 import { useApp } from "@/lib/AppContext";
 import Confetti from "@/components/ui/Confetti";
 import IntensitySelector from "@/components/ui/IntensitySelector";
+import LanguageSwitcher from "@/components/layout/english/LanguageSwitcher";
 import type { Intensidad } from "@/lib/data/yo-nunca";
 import type { PreguntaYoPrefiero } from "@/lib/data/yo-prefiero";
 
@@ -127,6 +128,9 @@ export default function YoPrefieroPage() {
                 <BookOpen className="h-3.5 w-3.5" />
                 Ver cómo se juega
               </Link>
+              <div className="text-sm text-accent underline">
+                <LanguageSwitcher routeId="would-you-rather" locale="es" />
+              </div>
             </div>
 
             <IntensitySelector selected={niveles} onChange={setNiveles} />

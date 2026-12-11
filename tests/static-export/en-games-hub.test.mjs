@@ -20,7 +20,7 @@ test("the exported hub gives each published game one illustrated link and preser
   const ids = document.querySelectorAll("[id]").map((element) => element.id);
   assert.equal(new Set(ids).size, ids.length);
   const gameLinks = document.querySelectorAll('.en-pop-catalog a[href^="/en/games/"]');
-  assert.deepEqual(gameLinks.map(link => link.id), ["en-catalog-truth-or-dare", "en-catalog-kings-cup", "en-catalog-never-have-i-ever", "en-catalog-most-likely-to"]);
+  assert.deepEqual(gameLinks.map(link => link.id), ["en-catalog-truth-or-dare", "en-catalog-kings-cup", "en-catalog-never-have-i-ever", "en-catalog-most-likely-to", "en-catalog-would-you-rather"]);
   for (const link of gameLinks) {
     const href = link.getAttribute("href");
     assert.ok(link.querySelector("img"));
@@ -31,6 +31,7 @@ test("the exported hub gives each published game one illustrated link and preser
     const href = document.getElementById(`en-games-${id}`).getAttribute("href");
     assert.ok(existsSync(join("out", `${href.slice(1)}.html`)), href);
   }
+  projectPhase9b(document, hub);
   restorePreColorPopExport(document, hub);
   restoreEnGamesHub(document, { projectedColorPop: true });
 });
@@ -49,6 +50,18 @@ test("the historical hub projection rejects changes outside its reviewed selecto
     }, { code: "ERR_ASSERTION" });
   }
 });
+
+function projectPhase9b(document, pathname) {
+  if (pathname === "/en" || pathname === "/en/games") {
+    const catalog = document.querySelector(".en-pop-catalog");
+    const tile = catalog.querySelector('a[href="/en/games/would-you-rather"]');
+    assert.equal(tile.parentNode, catalog.querySelector("li:last-child"));
+    tile.parentNode.remove();
+    catalog.classList.remove("en-pop-catalog-odd");
+  }
+  if (pathname === "/en/blog/drinking-games-for-2") document.getElementById("two-wyr-online").parentNode.remove();
+  if (pathname === "/en/blog/drinking-games-without-cards") document.getElementById("nc-wyr-online").parentNode.remove();
+}
 
 function publicMarkup(document) {
   for (const node of document.querySelectorAll("script, link")) {
@@ -76,12 +89,13 @@ for (const [phase, baseline, hasPhase7Hub] of [
 ]) {
   test(`all 87 public exports preserve markup against the Phase ${phase} baseline`, { skip: !baseline }, () => {
     const spanish = readRouteContract();
-    const english = readEnglishRouteContract();
+    const english = readEnglishRouteContract().filter(({ pathname }) => pathname !== "/en/games/would-you-rather");
     assert.equal(spanish.length, 71);
     assert.equal(english.length, 16);
     for (const { pathname } of [...spanish, ...english]) {
       const current = documentFor("out", pathname);
       const historical = documentFor(baseline, pathname);
+      projectPhase9b(current, pathname);
       restoreHistoricalSocialDescription(current);
       restorePreColorPopExport(current, pathname);
       if (pathname === hub) {

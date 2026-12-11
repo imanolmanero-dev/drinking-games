@@ -1,0 +1,10 @@
+{
+    "lib/i18n/routes.ts":  "288735af6a4813fdfa31e1e7e8e23fb00b16f1a0574239b524a3b17eabcb2d39",
+    "app/(english)/en/blog/drinking-games-for-2/page.tsx":  "baecbfb524cef5058d5e2bd0bb5df78e13a7b32a9d685fbb15a43376ec06dd60",
+    "app/(english)/en/blog/drinking-games-without-cards/page.tsx":  "25eb0c4455816152b2eb83c5bcc71ca1e03cf22d50c9723ba94a2e304b5c43db",
+    "components/games/english/GameSetup.tsx":  "857068e823f896eee93ed770ec9665c77cd62b470f0630ad23eb2fc278c28b5e",
+    "components/layout/english/EnglishCatalog.tsx":  "6f7f0e56d18140e07df2137bb157a2efa4040713998cf65ee4b93ce173606d33",
+    "components/layout/english/EnglishDesign.module.css":  "4778fd11a492bbce7d3c044da99a93467f808a13ae5d73b6a1851ba5e0db78ae",
+    "tests/fixtures/en-routes.json":  "a8b5402b452227c9ffc8b207896aa245c57e73036a9bbb024f2b1276bf23247e",
+    "scripts/audit-static-export.mjs":  "90aaf81b317f4b298b821cc8b542a40224c51e6344fb6b221f5efac72916a637"
+}

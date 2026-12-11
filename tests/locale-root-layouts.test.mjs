@@ -98,6 +98,7 @@ test("el grafo inglés no alcanza publicidad ni PWA y los anuncios solo pertenec
     resolve("components/games/never-have-i-ever/NeverHaveIEverGame.tsx"),
     resolve("components/games/kings-cup/KingsCupGame.tsx"),
     resolve("components/games/truth-or-dare/TruthOrDareGame.tsx"),
+    resolve("components/games/would-you-rather/WouldYouRatherGame.tsx"),
   ].sort());
   const sourceFiles = ["app", "components", "lib"].flatMap(filesIn).filter((file) => /\.[cm]?[jt]sx?$/.test(file));
   assert.deepEqual(sourceFiles.filter((file) => read(file).includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js")), [spanishRoot]);

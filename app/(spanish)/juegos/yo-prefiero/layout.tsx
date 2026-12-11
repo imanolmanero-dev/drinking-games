@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import GameLayout from "@/components/layout/GameLayout";
+import { languageAlternates } from "@/lib/i18n/routes";
 
 export const metadata: Metadata = {
   title: "Yo Prefiero — Juego para beber online",
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://bebergames.com/juegos/yo-prefiero",
+    // DELIBERATE SEO ADDITION: reciprocal published language equivalents.
+    languages: languageAlternates("would-you-rather"),
   },
 };
 

@@ -58,14 +58,14 @@ test("exported rules match the playable deck and physical central-cup instructio
   assert.doesNotMatch(doc.textContent, /gentler online adaptation|Crown moment|Five favorites|Story mix|group finale|Ace uses a wave/i);
 });
 
-test("home and registry-driven hub offer four full-tile game links in the approved order", () => {
+test("home and registry-driven hub offer five full-tile game links in the approved order", () => {
   const hub = parse(read("out/en/games.html"));
   const links = hub.querySelectorAll('a[href^="/en/games/"]');
-  assert.deepEqual(links.map((link) => link.getAttribute("href")), ["/en/games/truth-or-dare", "/en/games/kings-cup", "/en/games/never-have-i-ever", "/en/games/most-likely-to"]);
+  assert.deepEqual(links.map((link) => link.getAttribute("href")), ["/en/games/truth-or-dare", "/en/games/kings-cup", "/en/games/never-have-i-ever", "/en/games/most-likely-to", "/en/games/would-you-rather"]);
   assert.equal(hub.getElementById("en-catalog-kings-cup").querySelector("h3").textContent, "King's Cup");
   assert.doesNotMatch(hub.textContent, /no playable games/i);
   const home = parse(read("out/en.html"));
-  assert.deepEqual(home.querySelectorAll('.en-pop-picks a').map((link) => link.getAttribute("href")), ["/en/games/truth-or-dare", "/en/games/kings-cup", "/en/games/never-have-i-ever", "/en/games/most-likely-to"]);
+  assert.deepEqual(home.querySelectorAll('.en-pop-picks a').map((link) => link.getAttribute("href")), ["/en/games/truth-or-dare", "/en/games/kings-cup", "/en/games/never-have-i-ever", "/en/games/most-likely-to", "/en/games/would-you-rather"]);
   assert.ok(hub.querySelector("section.en-pop-hub-info #en-games-two-guide"));
   assert.equal(home.getElementById("en-home-games").getAttribute("href"), "/en/games");
   assert.match(home.getElementById("en-home-games").textContent.trim(), /^Explore all games$/);
@@ -74,7 +74,7 @@ test("home and registry-driven hub offer four full-tile game links in the approv
 test("King's Cup is in the 85-URL union once, with no false ES or Ring of Fire hreflang", () => {
   const audit = auditStaticExport();
   assert.deepEqual(validateStaticExportAudit(audit), []);
-  assert.equal(audit.sitemap.urls.length, 87);
+  assert.equal(audit.sitemap.urls.length, 88);
   assert.equal(audit.sitemap.urls.filter((entry) => entry === url).length, 1);
   for (const path of ["/en/games/kings-cup", "/juegos/rey-de-la-copa", "/juegos/rey-de-la-copa/reglas", "/juegos/ring-of-fire", "/juegos/ring-of-fire/reglas"]) {
     assert.deepEqual(audit.pages.find((page) => page.pathname === path).languages, [], path);

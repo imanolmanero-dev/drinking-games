@@ -3,6 +3,7 @@ import { publishedRoutes, type RouteId } from "@/lib/i18n/routes";
 import EnglishLink from "./EnglishLink";
 
 const covers: Partial<Record<RouteId, { accent: string; description: string; players: string }>> = {
+  "would-you-rather": { accent: "#b9c5ff", description: "Two-choice dilemmas", players: "2+ players" },
   "truth-or-dare": { accent: "#ceb1ff", description: "Questions & challenges", players: "2–12 players" },
   "kings-cup": { accent: "#ffac75", description: "Digital deck", players: "2–12 players" },
   "never-have-i-ever": { accent: "#6cdccb", description: "Group reactions", players: "2–12 players" },
@@ -24,7 +25,7 @@ export default function EnglishCatalog({ home = false }: { home?: boolean }) {
   const Heading = home ? "h2" : "h3";
 
   return (
-    <ul className={`en-pop-catalog${home ? " en-pop-picks" : ""}`} aria-label="Playable games">
+    <ul className={`en-pop-catalog${home ? " en-pop-picks" : ""}${ordered.length % 2 ? " en-pop-catalog-odd" : ""}`} aria-label="Playable games">
       {ordered.map(({ id, label }) => {
         const cover = covers[id];
         return (

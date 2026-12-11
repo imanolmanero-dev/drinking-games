@@ -405,6 +405,8 @@ Si la respuesta es sí → actualiza este archivo.
 - Los guards históricos proyectan únicamente los cambios exactos de `tests/fixtures/no-cards-source.json`; conservar pruebas negativas y comprobar el resto de cada página completa.
 
 ### Shared EN setup
+
+- Phase 9 añade solo `/en/games/would-you-rather`: 71 ES + 17 EN = 88 rutas. Phase 9C empareja únicamente las rutas jugables Would You Rather y `/juegos/yo-prefiero` con alternates `es`/`en-US` y selectores recíprocos. La página ES de reglas conserva su canonical y queda fuera de esta relación. Inventario original Funny/Hard de 30 por deck; Mixed combina los 60 y es el valor inicial. Phase 9B.1 reutiliza las tarjetas de categoría de Truth or Dare. Barajar el pool activo y seleccionar 20 dilemas distintos por sesión. El voto ocurre en la mesa y el reducer solo registra el avance. El catálogo incluye los cinco juegos.
 - Al consolidar setup, conservar la regla de gameplay de Truth or Dare para todos los estados fuera de setup: máximo 752 px, centrado y fondo sólido. Verificar elección, Truth, Dare y final además del formulario.
 - King's Cup, Never Have I Ever y Most Likely To usan `GameSetup` para composición. King's Cup y Truth or Dare comparten `PlayerStepper` con botones de 48 px. Los campos pertenecen al juego. Conservar reducers, foco y artwork propios.
 

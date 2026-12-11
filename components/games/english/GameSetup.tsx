@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export function GameCover({ game }: { game: "kings-cup" | "never-have-i-ever" | "most-likely-to" }) {
+export function GameCover({ game }: { game: "kings-cup" | "never-have-i-ever" | "most-likely-to" | "would-you-rather" }) {
   // The catalog and setup use the same local SVG, at their own display sizes.
   /* eslint-disable-next-line @next/next/no-img-element */
   return <img className="en-setup-cover" src={`/en/art/${game}.svg`} alt="" width={260} height={172} />;
